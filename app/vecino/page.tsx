@@ -66,7 +66,8 @@ export default function Vecino() {
       <Confeti activo={fiesta} />
       <main className="mx-auto max-w-3xl space-y-4 px-4 py-5">
         <div className="no-imprimir flex items-center gap-2 overflow-x-auto pb-1 text-sm">
-          <span className="shrink-0 font-semibold text-black/50">Ver como:</span>
+          <span className="shrink-0 rounded-full bg-sol/40 px-2 py-1 text-xs font-bold">🧪 Solo en la demostración</span>
+          <span className="shrink-0 font-semibold text-black/50">ver como:</span>
           {datos.unidades.filter((u) => ["101", "103", "204", "302", "401"].includes(u.id)).map((u) => (
             <button key={u.id} onClick={() => { setUid(u.id); setFacil(null); }}
               className={`shrink-0 rounded-full px-3 py-1.5 font-bold transition ${u.id === uid ? "bg-mar text-white" : "bg-white hover:bg-menta"}`}>

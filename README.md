@@ -50,6 +50,10 @@ Los textos literales están en `lib/ley.ts` y se ven en la página `/ley` de la 
 
 > Cuota Clara da herramientas y cita la ley; no sustituye la asesoría de una abogada o abogado. La tasa moratoria (3 % mensual) y todos los nombres, montos y proveedores son **datos inventados de demostración**.
 
+## Privacidad
+
+La demostración no usa datos de personas reales y deja cambiar de vecino con un botón solo para poder conocerla. El diseño del producto es: cada vecino ve únicamente su cuenta; los gastos comunes son de todos; el detalle de adeudos solo lo ven administración, Comité de Vigilancia y la persona abogada; los informes a vecinos salen sin nombres (art. 69 de la Ley de Condominios). La página `/privacidad` trae un modelo de aviso en lenguaje sencillo.
+
 ## Tecnología
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**

@@ -68,7 +68,7 @@ export default function Inicio() {
         ))}
       </div>
       <p className="mt-auto pt-10 text-center text-xs text-black/45">
-        Demostración con datos inventados · <Link href="/ley" className="underline">Ver toda la ley que la respalda</Link> · Legal AI Hackathon by Lawgic, 11-dic-2026
+        Demostración con datos inventados · <Link href="/ley" className="underline">Ver toda la ley que la respalda</Link> · <Link href="/privacidad" className="underline">Aviso de privacidad</Link> · Legal AI Hackathon by Lawgic, 11-dic-2026
       </p>
     </main>
   );

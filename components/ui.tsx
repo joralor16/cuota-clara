@@ -9,6 +9,7 @@ export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
   const { reiniciar } = useTienda();
   return (
     <header className="no-imprimir sticky top-0 z-30 border-b border-black/5 bg-arena/85 backdrop-blur">
+      <div className="bg-mar px-4 py-1 text-center text-[11px] font-semibold text-white/90 sm:text-xs">🧪 Demostración con datos inventados · en un condominio real cada vecino entra con su cuenta y ve solo lo suyo · <Link href="/privacidad" className="underline">Privacidad</Link></div>
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-extrabold tracking-tight text-mar">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-mar text-lg text-white">◔</span>
@@ -133,7 +134,7 @@ export function Pie() {
   return (
     <footer className="no-imprimir mx-auto max-w-6xl px-4 pb-10 pt-6 text-center text-xs text-black/45">
       Demostración con datos inventados. Cuota Clara da herramientas y cita la ley; no sustituye la asesoría de una abogada o abogado.
-      <br />Hecha el 11 de diciembre de 2026 en el Legal AI Hackathon by Lawgic.
+      <br /><Link href="/privacidad" className="font-bold underline">Aviso de privacidad</Link> · Hecha el 11 de diciembre de 2026 en el Legal AI Hackathon by Lawgic.
     </footer>
   );
 }
