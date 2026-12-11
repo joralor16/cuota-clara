@@ -69,7 +69,7 @@ La app no toca el dinero, sella el libro de gastos, valida todo lo que llega a l
 - Libro de gastos sellado con SHA-256 encadenado (Web Crypto del navegador)
 - Datos de demostración guardados en el navegador (cada visitante tiene su propia copia; el botón ↺ la reinicia)
 - Documentos imprimibles (recibo, constancia, convenio y estado de cuenta) con la impresión del navegador: «Guardar como PDF»
-- Logotipo dibujado en SVG el día del evento. Tres imágenes (portada, vecino y asamblea) **generadas con IA** ese mismo día con el modelo Flux 2 Pro a través de Kie AI, y marcadas en pantalla como «Imagen hecha con IA»
+- Logotipo dibujado en SVG el día del evento. Tres imágenes (portada, vecino y asamblea) **generadas con IA** ese mismo día con el modelo Flux 2 Pro a través de Kie AI, y marcadas en pantalla como «Imagen hecha con IA». La portada se animó con IA (Kling 2.5 a través de Kie AI) y se marca como «Video hecho con IA»
 - Asistente de ayuda «Clara» con respuestas fijas (sin IA) y botón de WhatsApp
 - Desplegada en **Vercel**
 

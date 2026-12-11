@@ -34,10 +34,12 @@ export default function Inicio() {
           </div>
         </div>
         <figure className="entra relative overflow-hidden rounded-[36px] shadow-[0_30px_50px_-20px_rgba(11,59,60,.55)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/img/portada.jpg" alt="Edificio de condominio frente al mar con paredes de cristal: las monedas suben a la vista de todos" width={1344} height={768} className="h-full w-full object-cover" />
+          <video autoPlay muted loop playsInline poster="/img/portada.jpg" width={1280} height={732} className="h-full w-full object-cover"
+            aria-label="Edificio de condominio frente al mar con paredes de cristal: las monedas suben a la vista de todos">
+            <source src="/img/portada.mp4" type="video/mp4" />
+          </video>
           <span className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-extrabold text-mar shadow"><span className="grid h-5 w-5 place-items-center rounded-full bg-green-500 text-xs text-white">✓</span>Todo a la vista</span>
-          <figcaption className="absolute bottom-3 right-4 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white">🤖 Imagen hecha con IA</figcaption>
+          <figcaption className="absolute bottom-3 right-4 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white">🤖 Video hecho con IA</figcaption>
         </figure>
       </div>
 
