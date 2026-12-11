@@ -56,6 +56,11 @@ export default function Asamblea() {
     <>
       <Encabezado rol="Asamblea" emoji="🗳️" />
       <main className="mx-auto max-w-5xl space-y-4 px-4 py-5">
+        <figure className="relative overflow-hidden rounded-3xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/asamblea.jpg" alt="Vecinos votan levantando la mano bajo una palapa frente al mar" width={1344} height={768} className="h-36 w-full object-cover object-[50%_45%] sm:h-52" />
+          <figcaption className="absolute bottom-2 right-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-semibold text-white">🤖 Imagen hecha con IA</figcaption>
+        </figure>
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-mar">Asamblea blindada 🛡️</h1>
           <p className="text-black/60">Una asamblea mal convocada o sin quórum se puede impugnar y tira todos sus acuerdos. Aquí la app revisa cada requisito de ley antes de que pase.</p>

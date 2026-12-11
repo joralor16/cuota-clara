@@ -69,13 +69,14 @@ La app no toca el dinero, sella el libro de gastos, valida todo lo que llega a l
 - Libro de gastos sellado con SHA-256 encadenado (Web Crypto del navegador)
 - Datos de demostración guardados en el navegador (cada visitante tiene su propia copia; el botón ↺ la reinicia)
 - Documentos imprimibles (recibo, constancia, convenio y estado de cuenta) con la impresión del navegador: «Guardar como PDF»
-- Logotipo e ilustración de portada dibujados en SVG el día del evento (sin imágenes generadas ni de terceros), con animación en CSS
+- Logotipo dibujado en SVG el día del evento. Tres imágenes (portada, vecino y asamblea) **generadas con IA** ese mismo día con el modelo Flux 2 Pro a través de Kie AI, y marcadas en pantalla como «Imagen hecha con IA»
 - Asistente de ayuda «Clara» con respuestas fijas (sin IA) y botón de WhatsApp
 - Desplegada en **Vercel**
 
 ## Cómo se usó la inteligencia artificial
 
 - **Para construir:** toda la app se escribió hoy con **Claude Code** (modelo Claude), a partir de la idea y el conocimiento jurídico del participante. La ley se verificó contra el PDF oficial antes de escribir una sola regla.
+- **Imágenes:** las tres ilustraciones fotográficas se generaron con IA y así se indica sobre cada una.
 - **Dentro de la app:** la IA solo **redacta** (el aviso amable de pago y la explicación «como a un niño de 10 años»). **Nunca calcula adeudos ni decide nada legal**: los números le llegan ya calculados por el motor.
 - **Plan B sin IA:** si no hay llave configurada o el modelo falla, la app usa plantillas fijas y lo dice en pantalla. La demostración nunca depende de la IA.
 

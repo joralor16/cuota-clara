@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CONDOMINIO } from "@/lib/datos";
-import { Logo, Escena } from "@/components/arte";
+import { Logo } from "@/components/arte";
 
 const PUERTAS = [
   { href: "/vecino", emoji: "🏡", titulo: "Soy vecino", texto: "Veo en qué se gastó cada peso, pago en un toque y gano medallas.", tono: "bg-coral text-white" },
@@ -33,7 +33,12 @@ export default function Inicio() {
             <Link href="/ley" className="rounded-2xl bg-white px-6 py-3.5 text-lg font-bold text-mar shadow-sm transition hover:-translate-y-0.5">⚖️ Ver la ley</Link>
           </div>
         </div>
-        <Escena className="entra w-full drop-shadow-[0_30px_40px_rgba(11,59,60,.25)]" />
+        <figure className="entra relative overflow-hidden rounded-[36px] shadow-[0_30px_50px_-20px_rgba(11,59,60,.55)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/img/portada.jpg" alt="Edificio de condominio frente al mar con paredes de cristal: las monedas suben a la vista de todos" width={1344} height={768} className="h-full w-full object-cover" />
+          <span className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-extrabold text-mar shadow"><span className="grid h-5 w-5 place-items-center rounded-full bg-green-500 text-xs text-white">✓</span>Todo a la vista</span>
+          <figcaption className="absolute bottom-3 right-4 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-semibold text-white">🤖 Imagen hecha con IA</figcaption>
+        </figure>
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

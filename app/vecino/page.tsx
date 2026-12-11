@@ -162,6 +162,11 @@ export default function Vecino() {
 
         {/* 3. A dónde fue mi cuota */}
         <Tarjeta id="cuota" className="scroll-mt-24">
+          <figure className="relative -mx-5 -mt-5 mb-4 overflow-hidden rounded-t-3xl sm:-mx-6 sm:-mt-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/img/vecino.jpg" alt="Una familia mira su cuota repartida en rebanadas de colores" width={1344} height={768} loading="lazy" className="h-40 w-full object-cover object-[30%_40%] sm:h-56" />
+            <figcaption className="absolute bottom-2 right-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-semibold text-white">🤖 Imagen hecha con IA</figcaption>
+          </figure>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-2xl font-extrabold tracking-tight text-mar">¿A dónde fue mi cuota?</h2>
             <Fundamento clave="36-X" corto="Es tu derecho" />

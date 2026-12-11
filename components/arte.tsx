@@ -1,4 +1,4 @@
-// Identidad visual propia de Cuota Clara, dibujada a mano en SVG el día del evento (sin imágenes generadas ni de terceros).
+// Identidad visual propia de Cuota Clara, dibujada en SVG el día del evento.
 
 export function Logo({ lado = 36 }: { lado?: number }) {
   return (
