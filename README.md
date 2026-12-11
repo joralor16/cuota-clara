@@ -57,6 +57,10 @@ Los textos literales están en `lib/ley.ts` y se ven en la página `/ley` de la 
 
 La demostración no usa datos de personas reales y deja cambiar de vecino con un botón solo para poder conocerla. El diseño del producto es: cada vecino ve únicamente su cuenta; los gastos comunes son de todos; el detalle de adeudos solo lo ven administración, Comité de Vigilancia y la persona abogada; los informes a vecinos salen sin nombres (art. 69 de la Ley de Condominios). La página `/privacidad` trae un modelo de aviso en lenguaje sencillo.
 
+## Seguridad
+
+La app no toca el dinero, sella el libro de gastos, valida todo lo que llega a la IA, limita el uso por visitante y envía cabeceras de seguridad. Lo que falta para operar con dinero y personas reales (cuentas, dos llaves para egresos, cambio de cuenta bancaria blindado, WhatsApp oficial) está en [SEGURIDAD.md](SEGURIDAD.md).
+
 ## Tecnología
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
@@ -66,6 +70,7 @@ La demostración no usa datos de personas reales y deja cambiar de vecino con un
 - Datos de demostración guardados en el navegador (cada visitante tiene su propia copia; el botón ↺ la reinicia)
 - Documentos imprimibles (recibo, constancia, convenio y estado de cuenta) con la impresión del navegador: «Guardar como PDF»
 - Logotipo e ilustración de portada dibujados en SVG el día del evento (sin imágenes generadas ni de terceros), con animación en CSS
+- Asistente de ayuda «Clara» con respuestas fijas (sin IA) y botón de WhatsApp
 - Desplegada en **Vercel**
 
 ## Cómo se usó la inteligencia artificial

@@ -6,10 +6,43 @@ import { plantilla, type PeticionTexto } from "@/lib/textos";
 // el modelo falla, se responde con la plantilla fija (plan B) y la app sigue igual.
 const MODELOS = (process.env.OPENROUTER_MODELS ?? "meta/muse-ember-1.1:free").split(",");
 
+// Defensa de la ruta: tamaño máximo, campos con forma estricta y límite de uso por visitante.
+// Nada de lo que llega se usa como instrucción: los campos solo admiten nombres cortos, cifras y números.
+const TEXTO = /^[\p{L}\p{N} .,'()·-]{1,60}$/u;
+const DINERO = /^\$?[\d,]{1,12}(\.\d{1,2})?$/;
+const usos = new Map<string, { n: number; desde: number }>();
+function limitado(ip: string) {
+  const ahora = Date.now();
+  const u = usos.get(ip);
+  if (!u || ahora - u.desde > 60_000) { usos.set(ip, { n: 1, desde: ahora }); if (usos.size > 5000) usos.clear(); return false; }
+  u.n++;
+  return u.n > 12; // 12 por minuto por visitante (mejor esfuerzo en servidor sin estado)
+}
+function limpiar(c: unknown): PeticionTexto | null {
+  const p = c as Record<string, unknown>;
+  if (!p || typeof p !== "object") return null;
+  const t = (k: string) => (typeof p[k] === "string" && TEXTO.test(p[k] as string) ? (p[k] as string) : null);
+  const d = (k: string) => (typeof p[k] === "string" && DINERO.test(p[k] as string) ? (p[k] as string) : null);
+  const meses = Number.isInteger(p.meses) && (p.meses as number) >= 0 && (p.meses as number) <= 600 ? (p.meses as number) : null;
+  if (p.tipo === "recordatorio") {
+    const [nombre, depa, total, condominio] = [t("nombre"), t("depa"), d("total"), t("condominio")];
+    return nombre && depa && total && condominio && meses !== null ? { tipo: "recordatorio", nombre, depa, total, condominio, meses } : null;
+  }
+  if (p.tipo === "explicar") {
+    const [nombre, total, capital, intereses] = [t("nombre"), d("total"), d("capital"), d("intereses")];
+    return nombre && total && capital && intereses && meses !== null ? { tipo: "explicar", nombre, total, capital, intereses, meses, alCorriente: p.alCorriente === true } : null;
+  }
+  return null;
+}
+
 export async function POST(req: Request) {
-  let p: PeticionTexto;
-  try { p = await req.json(); } catch { return NextResponse.json({ error: "petición inválida" }, { status: 400 }); }
-  if (p?.tipo !== "recordatorio" && p?.tipo !== "explicar") return NextResponse.json({ error: "tipo inválido" }, { status: 400 });
+  const ip = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
+  if (limitado(ip)) return NextResponse.json({ error: "demasiadas peticiones; intenta en un minuto" }, { status: 429 });
+  const crudo = await req.text().catch(() => "");
+  if (!crudo || crudo.length > 2000) return NextResponse.json({ error: "petición inválida" }, { status: 400 });
+  let p: PeticionTexto | null = null;
+  try { p = limpiar(JSON.parse(crudo)); } catch {}
+  if (!p) return NextResponse.json({ error: "petición inválida" }, { status: 400 });
   const respaldo = plantilla(p);
   const llave = process.env.OPENROUTER_API_KEY;
   if (!llave) return NextResponse.json({ texto: respaldo, conIA: false });
