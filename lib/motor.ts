@@ -56,11 +56,17 @@ export type EstadoCuenta = {
   capitalPendiente: number;
   interesPendiente: number;
   total: number;
+  /** Solo lo ya vencido a la fecha de corte (lo exigible). */
+  capitalVencido: number;
+  totalVencido: number;
   saldoAFavor: number;
   ordinariasPendientes: number;
   extraordinariasPendientes: number;
   procedeEjecutiva: boolean;
+  /** Sin nada vencido (puede tener la cuota del mes aún en plazo). */
   alCorriente: boolean;
+  /** No debe absolutamente nada, ni la cuota en plazo. */
+  sinPendientes: boolean;
 };
 
 const ORDEN_TIPO: Record<TipoCargo, number> = { ordinaria: 0, extraordinaria: 1, reserva: 2 };
@@ -137,7 +143,10 @@ export function estadoDeCuenta(
     const porOrden = [...lineas].sort(
       (a, b) => ORDEN_TIPO[a.cargo.tipo] - ORDEN_TIPO[b.cargo.tipo] || a.cargo.vence.localeCompare(b.cargo.vence),
     );
-    for (const l of porOrden) {
+    // Primero lo ya emitido a la fecha del pago; si sobra, se abona por adelantado a lo siguiente.
+    const mesPago = pago.fecha.slice(0, 7);
+    const enTurno = [...porOrden.filter((l) => l.cargo.periodo <= mesPago), ...porOrden.filter((l) => l.cargo.periodo > mesPago)];
+    for (const l of enTurno) {
       if (resto <= 0) break;
       if (l.saldo <= 0) continue;
       const abono = Math.min(l.saldo, resto);
@@ -172,11 +181,14 @@ export function estadoDeCuenta(
     capitalPendiente,
     interesPendiente,
     total: centavos(capitalPendiente + interesPendiente),
+    capitalVencido: centavos(vencidas.reduce((s, l) => s + l.saldo, 0)),
+    totalVencido: centavos(vencidas.reduce((s, l) => s + l.saldo, 0) + interesPendiente),
     saldoAFavor,
     ordinariasPendientes,
     extraordinariasPendientes,
     procedeEjecutiva: ordinariasPendientes >= 3 || extraordinariasPendientes >= 1,
-    alCorriente: capitalPendiente + interesPendiente <= 0.005,
+    alCorriente: vencidas.length === 0 && interesPendiente <= 0.005,
+    sinPendientes: capitalPendiente + interesPendiente <= 0.005,
   };
 }
 

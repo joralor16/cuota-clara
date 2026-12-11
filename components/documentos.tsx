@@ -96,7 +96,7 @@ export function ConvenioDoc({ unidad, convenio }: { unidad: Unidad; convenio: Co
 }
 
 export function EstadoCuentaDoc({ unidad, cuenta, recibosPendientes = true }: { unidad: Unidad; cuenta: EstadoCuenta; recibosPendientes?: boolean }) {
-  const abiertas = cuenta.lineas.filter((l) => l.saldo > 0 || l.interesPendiente > 0);
+  const abiertas = cuenta.lineas.filter((l) => (l.saldo > 0 && l.cargo.vence < cuenta.alDia) || l.interesPendiente > 0);
   return (
     <div className="text-[14px] leading-relaxed">
       <Membrete titulo="Estado de cuenta de adeudos" />
@@ -105,7 +105,7 @@ export function EstadoCuentaDoc({ unidad, cuenta, recibosPendientes = true }: { 
       </p>
       <p className="text-xs text-black/60">Interés moratorio del Reglamento: {(CONDOMINIO.tasaMensual * 100).toFixed(0)} % mensual, simple, no capitalizable (art. 43, primer párrafo).</p>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[520px] text-sm">
+        <table className="w-full min-w-[560px] text-sm [&_td]:pl-3 [&_th]:pl-3 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0">
           <thead><tr className="border-b-2 border-mar text-left text-xs uppercase text-mar/70">
             <th className="py-1.5">Concepto</th><th>Venció</th><th className="text-right">Cuota</th><th className="text-right">Abonado</th><th className="text-right">Saldo</th><th className="text-right">Días</th><th className="text-right">Interés</th>
           </tr></thead>
@@ -119,9 +119,9 @@ export function EstadoCuentaDoc({ unidad, cuenta, recibosPendientes = true }: { 
             ))}
           </tbody>
           <tfoot>
-            <tr><td colSpan={4} className="pt-2 text-right font-bold">Cuotas pendientes</td><td className="pt-2 text-right font-bold">{pesos(cuenta.capitalPendiente)}</td><td /><td /></tr>
+            <tr><td colSpan={4} className="pt-2 text-right font-bold">Cuotas vencidas</td><td className="pt-2 text-right font-bold">{pesos(cuenta.capitalVencido)}</td><td /><td /></tr>
             <tr><td colSpan={4} className="text-right font-bold">Intereses moratorios</td><td className="text-right font-bold">{pesos(cuenta.interesPendiente)}</td><td /><td /></tr>
-            <tr className="text-base"><td colSpan={4} className="text-right font-extrabold text-mar">Total del adeudo</td><td className="text-right font-extrabold text-mar">{pesos(cuenta.total)}</td><td /><td /></tr>
+            <tr className="text-base"><td colSpan={4} className="text-right font-extrabold text-mar">Total del adeudo</td><td className="text-right font-extrabold text-mar">{pesos(cuenta.totalVencido)}</td><td /><td /></tr>
           </tfoot>
         </table>
       </div>

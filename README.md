@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cuota Clara · condominios que se pagan con gusto
 
-## Getting Started
+Proyecto hecho desde cero el **11 de diciembre de 2026** para el **Legal AI Hackathon by Lawgic**. Participación individual.
 
-First, run the development server:
+## El problema
+
+En los condominios de Cancún, Quintana Roo, la gente no paga contenta porque **no ve a dónde va su dinero**. La morosidad sube, el edificio se deteriora, los departamentos pierden valor y el abogado del condominio termina armando a mano, durante horas, el estado de cuenta para cobrar en juzgado, con el riesgo de que le falte un requisito y pierda la vía.
+
+## La solución
+
+Una sola app con tres puertas, tan sencilla que la usa un niño de 10 años:
+
+| Puerta | Qué hace | Fundamento |
+|---|---|---|
+| 🏡 **Vecino** | Ve su cuota **peso por peso** con el comprobante de cada gasto, paga en un toque (con recibo y confeti), junta racha y medallas por pagar a tiempo, lee lo que se logró con las cuotas y opina qué mejorar. Si se atrasó, arma **su convenio de pago en un minuto**. Si está al corriente, baja su **constancia de no adeudo**. | Art. 36 fr. IX y X; arts. 32, 43 y 46 |
+| 📊 **Administración** | Semáforo de salud del condominio, estado del mes, registro de gastos que todos ven al instante, muro de avisos y **aviso amable** de pago por WhatsApp con bitácora. | Art. 36 fr. VII y X |
+| ⚖️ **Abogada o abogado** | Expediente de cobro por unidad: la app **revisa sola los requisitos del artículo 43** (tres cuotas ordinarias o una extraordinaria, firmas, recibos, acta certificada), calcula intereses simples, aplica los pagos en el orden de ley y deja el **estado de cuenta con sus recibos pendientes listo para firma e impresión**. Indica además con qué código se tramita hoy el cobro en Cancún. | Art. 43; arts. 42 fr. I y 49; Decreto 240 |
+
+Cada dato legal de la pantalla tiene un botón ⚖️ que abre **el artículo literal** y la liga a la fuente oficial.
+
+## La ley que la respalda
+
+- **Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo** (última reforma POE 12-11-2021), texto descargado el día del evento del sitio del Congreso del Estado: <https://documentos.congresoqroo.gob.mx/leyes/L69-XVI-20211112-L1620211112156-.pdf>
+- **Decreto 240** del Congreso de Quintana Roo (Declaratoria de inicio de vigencia del Código Nacional de Procedimientos Civiles y Familiares): <https://documentos.congresoqroo.gob.mx/decretos/DE-240-20260527T151000.pdf>
+
+Reglas que el motor aplica (archivo `lib/motor.ts`, con pruebas en `lib/motor.test.ts`):
+
+1. **Interés simple, no capitalizable** (art. 43, primer párrafo): se calcula por día sobre el saldo de cada cuota, nunca sobre intereses.
+2. **Orden de aplicación de pagos** (art. 43, segundo párrafo): primero intereses, luego cuotas ordinarias, extraordinarias y fondo de reserva, de la más antigua a la más nueva.
+3. **Procedencia de la vía ejecutiva** (art. 43, tercer párrafo): solo con tres cuotas ordinarias o una extraordinaria pendientes, y con el estado de cuenta suscrito por el Administrador y el Presidente del Comité de Vigilancia, los recibos pendientes y la copia certificada del acta o del Reglamento.
+
+Los textos literales están en `lib/ley.ts` y se ven en la página `/ley` de la app.
+
+> Cuota Clara da herramientas y cita la ley; no sustituye la asesoría de una abogada o abogado. La tasa moratoria (3 % mensual) y todos los nombres, montos y proveedores son **datos inventados de demostración**.
+
+## Tecnología
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS 4** y tipografía **Plus Jakarta Sans**
+- Motor de cálculo propio, determinista y con pruebas (`npm test`, usa el probador integrado de Node)
+- Datos de demostración guardados en el navegador (cada visitante tiene su propia copia; el botón ↺ la reinicia)
+- Documentos imprimibles (recibo, constancia, convenio y estado de cuenta) con la impresión del navegador: «Guardar como PDF»
+- Desplegada en **Vercel**
+
+## Cómo se usó la inteligencia artificial
+
+- **Para construir:** toda la app se escribió hoy con **Claude Code** (modelo Claude), a partir de la idea y el conocimiento jurídico del participante. La ley se verificó contra el PDF oficial antes de escribir una sola regla.
+- **Dentro de la app:** la IA solo **redacta** (el aviso amable de pago y la explicación «como a un niño de 10 años»). **Nunca calcula adeudos ni decide nada legal**: los números le llegan ya calculados por el motor.
+- **Plan B sin IA:** si no hay llave configurada o el modelo falla, la app usa plantillas fijas y lo dice en pantalla. La demostración nunca depende de la IA.
+
+## Correrla en tu computadora
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Opcional: para activar la redacción con IA, define la variable de entorno `OPENROUTER_API_KEY` (y, si quieres, `OPENROUTER_MODELS` con modelos separados por coma). La llave nunca se sube al repositorio; en producción vive en las variables de entorno de Vercel. Sin llave, la app funciona igual.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Qué sigue
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cuentas reales por vecino y base de datos compartida, cobro en línea con pasarela de pagos, recordatorios automáticos por WhatsApp y firma electrónica del convenio.

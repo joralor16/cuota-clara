@@ -38,9 +38,11 @@ test("el pago cubre primero intereses y luego la cuota más antigua (art. 43)", 
 
 test("las ordinarias se cubren antes que la extraordinaria", () => {
   const cargos = [cargo("2026-09", "extraordinaria", 5000), cargo("2026-10")];
-  const pagos: Pago[] = [{ id: "1", unidadId: "u", fecha: "2026-09-05", monto: 3000, medio: "t" }];
+  const pagos: Pago[] = [{ id: "1", unidadId: "u", fecha: "2026-10-05", monto: 3000, medio: "t" }];
   const e = estadoDeCuenta("u", cargos, pagos, "2026-10-05", 0.03);
-  assert.equal(e.lineas.find((l) => l.cargo.tipo === "ordinaria")!.saldo, 0);
+  // El pago de 3000 cubre primero 150 de interés de la extraordinaria (30 días) y el resto va a la ordinaria.
+  assert.equal(e.aplicaciones[0].aIntereses, 150);
+  assert.equal(e.lineas.find((l) => l.cargo.tipo === "ordinaria")!.saldo, 150);
   assert.equal(e.lineas.find((l) => l.cargo.tipo === "extraordinaria")!.saldo, 5000);
 });
 
@@ -64,4 +66,15 @@ test("repartir la cuota suma exactamente la cuota", () => {
   const g = (categoria: string, monto: number) => ({ id: categoria, fecha: "", categoria, concepto: "", monto, proveedor: "", folio: "" });
   const filas = repartirCuota(2800, [g("a", 1000), g("b", 333), g("c", 777)]);
   assert.equal(Math.round(filas.reduce((s, f) => s + f.tuParte, 0) * 100), 280000);
+});
+
+test("un pago no se adelanta a cuotas futuras mientras haya algo ya emitido", () => {
+  const cargos = [cargo("2026-10"), { ...cargo("2026-10", "extraordinaria", 1800), vence: "2026-10-20" }, cargo("2026-11")];
+  const pagos: Pago[] = [
+    { id: "1", unidadId: "u", fecha: "2026-10-03", monto: 3000, medio: "t" },
+    { id: "2", unidadId: "u", fecha: "2026-10-18", monto: 1800, medio: "t" },
+    { id: "3", unidadId: "u", fecha: "2026-11-04", monto: 3000, medio: "t" },
+  ];
+  const e = estadoDeCuenta("u", cargos, pagos, "2026-11-30", 0.03);
+  assert.equal(e.total, 0);
 });

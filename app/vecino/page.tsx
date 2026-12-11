@@ -53,7 +53,7 @@ export default function Vecino() {
     setPensando(true);
     setFacil(await redactar({
       tipo: "explicar", nombre: unidad.titular, total: pesos(cuenta.total), capital: pesos(cuenta.capitalPendiente),
-      intereses: pesos(cuenta.interesPendiente), meses: pendientes.length, alCorriente: cuenta.alCorriente,
+      intereses: pesos(cuenta.interesPendiente), meses: pendientes.length, alCorriente: cuenta.sinPendientes,
     }));
     setPensando(false);
   };
@@ -74,9 +74,9 @@ export default function Vecino() {
         </div>
 
         {/* 1. Cómo voy */}
-        <Tarjeta className={cuenta.alCorriente ? "!bg-mar text-white" : "!bg-white"} key={uid + cuenta.total}>
-          <p className={`text-sm font-semibold ${cuenta.alCorriente ? "text-white/70" : "text-black/50"}`}>Hola, {unidad.titular} 👋 · {unidad.nombre}</p>
-          {cuenta.alCorriente ? (
+        <Tarjeta className={cuenta.sinPendientes ? "!bg-mar text-white" : "!bg-white"} key={uid + cuenta.total}>
+          <p className={`text-sm font-semibold ${cuenta.sinPendientes ? "text-white/70" : "text-black/50"}`}>Hola, {unidad.titular} 👋 · {unidad.nombre}</p>
+          {cuenta.sinPendientes ? (
             <>
               <h1 className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">¡Estás al corriente! 🎉</h1>
               <p className="mt-2 text-white/80">No debes nada. Gracias a ti, el condominio brilla y tu departamento vale más.</p>
@@ -87,7 +87,7 @@ export default function Vecino() {
             </>
           ) : (
             <>
-              <h1 className="mt-2 text-lg font-bold text-black/60">{moroso ? "Vamos a ponerte al corriente, sin pena" : "Te falta poquito"}</h1>
+              <h1 className="mt-2 text-lg font-bold text-black/60">{moroso ? "Vamos a ponerte al corriente, sin pena" : cuenta.alCorriente ? "Tu cuota de este mes ya está lista para pagar" : "Te falta poquito"}</h1>
               <div className="mt-1 text-5xl font-extrabold tracking-tight text-mar sm:text-6xl">{pesos(cuenta.total)}</div>
               <p className="mt-2 text-[15px] text-black/60">
                 {pendientes.length} {pendientes.length === 1 ? "cuota pendiente" : "cuotas pendientes"} ({pesos(cuenta.capitalPendiente)})
@@ -257,10 +257,10 @@ export default function Vecino() {
       </Modal>
 
       <AsistenteConvenio abierto={asistente} cerrar={() => setAsistente(false)} nombre={unidad.titular}
-        total={cuenta.total} capital={cuenta.capitalPendiente} intereses={cuenta.interesPendiente} hoy={hoy}
+        total={cuenta.totalVencido} capital={cuenta.capitalVencido} intereses={cuenta.interesPendiente} hoy={hoy}
         firmar={(n, firmante) => {
-          const c = t.firmarConvenio({ unidadId: uid, adeudo: cuenta.total, capital: cuenta.capitalPendiente, intereses: cuenta.interesPendiente, firmante,
-            parcialidades: planDePagos(cuenta.total, n, sumarDias(hoy, 7)) });
+          const c = t.firmarConvenio({ unidadId: uid, adeudo: cuenta.totalVencido, capital: cuenta.capitalVencido, intereses: cuenta.interesPendiente, firmante,
+            parcialidades: planDePagos(cuenta.totalVencido, n, sumarDias(hoy, 7)) });
           setAsistente(false); setVerConvenio(c); setFiesta((x) => x + 1);
         }} />
     </>

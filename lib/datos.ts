@@ -22,7 +22,7 @@ export const CONDOMINIO = {
   administrador: "Administración Ceiba Azul (demostración)",
   presidenteVigilancia: "Presidencia del Comité de Vigilancia (demostración)",
   tasaMensual: 0.03, // interés moratorio que fija el Reglamento (art. 43): 3 % mensual, simple
-  diaVence: 5,
+  diaVence: 15,
   saldoBanco: 412_350,
   fondoReserva: 268_900,
 };
@@ -76,7 +76,7 @@ export function datosIniciales(): Datos {
     for (const m of MESES) {
       cargos.push({
         id: `C-${u.id}-${m}`, unidadId: u.id, tipo: "ordinaria", periodo: m,
-        concepto: `Cuota de ${mesBonito(m)}`, monto: u.cuota, vence: `${m}-05`,
+        concepto: `Cuota de ${mesBonito(m)}`, monto: u.cuota, vence: `${m}-15`,
       });
       if (!(SIN_PAGAR[u.id] ?? []).includes(m)) {
         const dia = 1 + ((+u.id + +m.slice(5)) % 5);
@@ -128,7 +128,7 @@ export function datosIniciales(): Datos {
   ];
 
   return {
-    version: 3, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
+    version: 4, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
     votos: { "101": "solar", "102": "juegos", "201": "solar", "202": "gym", "203": "juegos", "301": "solar", "303": "juegos" },
     firmas: {},
   };

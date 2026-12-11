@@ -14,7 +14,7 @@ function Abogado() {
   const t = useTienda();
   const { datos } = t;
   const inicial = useSearchParams().get("u");
-  const deudores = datos.unidades.map((u) => ({ u, c: t.cuenta(u.id) })).filter((x) => !x.c.alCorriente).sort((a, b) => b.c.total - a.c.total);
+  const deudores = datos.unidades.map((u) => ({ u, c: t.cuenta(u.id) })).filter((x) => x.c.totalVencido > 0).sort((a, b) => b.c.totalVencido - a.c.totalVencido);
   const [uid, setUid] = useState(inicial ?? "204");
   const sel = deudores.find((d) => d.u.id === uid) ?? deudores[0];
   const [doc, setDoc] = useState(false);
@@ -51,7 +51,7 @@ function Abogado() {
               <button key={d.u.id} onClick={() => setUid(d.u.id)} className={`mb-1 flex w-full items-center gap-2 rounded-2xl p-3 text-left ${d.u.id === u.id ? "bg-mar text-white" : "hover:bg-arena"}`}>
                 <span className="text-xl">{d.c.procedeEjecutiva ? "🔴" : "🟡"}</span>
                 <span className="flex-1"><span className="block font-bold">{d.u.nombre}</span><span className="block text-xs opacity-70">{d.c.ordinariasPendientes} ord. · {d.c.extraordinariasPendientes} extr. vencidas</span></span>
-                <span className="font-extrabold">{pesos(d.c.total)}</span>
+                <span className="font-extrabold">{pesos(d.c.totalVencido)}</span>
               </button>
             ))}
           </Tarjeta>
@@ -61,8 +61,8 @@ function Abogado() {
               <div className="flex flex-wrap items-start gap-3">
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-black/50">{u.nombre} · {u.titular} · indiviso {u.indiviso} %</p>
-                  <div className="text-4xl font-extrabold tracking-tight text-mar">{pesos(c.total)}</div>
-                  <p className="text-sm text-black/60">{pesos(c.capitalPendiente)} de cuotas + {pesos(c.interesPendiente)} de intereses al {fechaBonita(c.alDia)}</p>
+                  <div className="text-4xl font-extrabold tracking-tight text-mar">{pesos(c.totalVencido)}</div>
+                  <p className="text-sm text-black/60">{pesos(c.capitalVencido)} de cuotas vencidas + {pesos(c.interesPendiente)} de intereses al {fechaBonita(c.alDia)}</p>
                 </div>
                 <div className={`rounded-2xl px-4 py-3 text-center font-extrabold ${listo ? "bg-menta text-mar" : c.procedeEjecutiva ? "bg-sol/40" : "bg-black/5 text-black/60"}`}>
                   <div className="text-2xl">{listo ? "✅" : c.procedeEjecutiva ? "📝" : "⏳"}</div>

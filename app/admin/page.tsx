@@ -14,7 +14,7 @@ export default function Admin() {
   const alCorriente = cuentas.filter((x) => x.c.alCorriente).length;
   const salud = Math.round((alCorriente / cuentas.length) * 100);
   const semaforo = salud >= 92 ? { c: "#16a34a", t: "Excelente", e: "🟢" } : salud >= 85 ? { c: "#65a30d", t: "Bien", e: "🟢" } : salud >= 70 ? { c: "#f59e0b", t: "Atención", e: "🟡" } : { c: "#ef4444", t: "En riesgo", e: "🔴" };
-  const porCobrar = cuentas.reduce((s, x) => s + x.c.total, 0);
+  const porCobrar = cuentas.reduce((s, x) => s + x.c.totalVencido, 0);
   const cobradoMes = datos.pagos.filter((p) => p.fecha.startsWith(mes)).reduce((s, p) => s + p.monto, 0);
   const gastadoMes = datos.gastos.filter((g) => g.fecha.startsWith(mes)).reduce((s, g) => s + g.monto, 0);
 
@@ -24,7 +24,8 @@ export default function Admin() {
   const [guardado, setGuardado] = useState(false);
   const abrirAviso = async (u: Unidad, conIA: boolean) => {
     const c = t.cuenta(u.id);
-    const p = { tipo: "recordatorio" as const, nombre: u.titular, depa: u.nombre, meses: c.lineas.filter((l) => l.saldo > 0).length, total: pesos(c.total), condominio: CONDOMINIO.nombre };
+    const p = { tipo: "recordatorio" as const, nombre: u.titular, depa: u.nombre, meses: c.totalVencido > 0 ? c.lineas.filter((l) => l.saldo > 0 && l.cargo.vence < hoy).length : c.lineas.filter((l) => l.saldo > 0).length,
+      total: pesos(c.totalVencido > 0 ? c.totalVencido : c.total), condominio: CONDOMINIO.nombre };
     setPara(u); setGuardado(false);
     if (!conIA) { const { plantilla } = await import("@/lib/textos"); setMsj({ texto: plantilla(p), conIA: false }); return; }
     setCargando(true); setMsj(await redactar(p)); setCargando(false);
@@ -51,7 +52,7 @@ export default function Admin() {
           <Tarjeta className="lg:col-span-2">
             <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-extrabold text-mar">Estado del mes · <span className="capitalize">{mesBonito(mes)}</span></h2><Fundamento clave="36-X" /></div>
             <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {[["Cobrado este mes", cobradoMes, "text-mar"], ["Gastado este mes", gastadoMes, "text-tinta"], ["Por cobrar", porCobrar, "text-coral"], ["Fondo de reserva", CONDOMINIO.fondoReserva, "text-mar"]].map(([n, v, c]) => (
+              {[["Cobrado este mes", cobradoMes, "text-mar"], ["Gastado este mes", gastadoMes, "text-tinta"], ["Cartera vencida", porCobrar, "text-coral"], ["Fondo de reserva", CONDOMINIO.fondoReserva, "text-mar"]].map(([n, v, c]) => (
                 <div key={n as string} className="rounded-2xl bg-arena p-3"><div className="text-xs font-semibold text-black/50">{n}</div><div className={`text-xl font-extrabold ${c}`}>{pesos(v as number)}</div></div>
               ))}
             </div>
@@ -68,12 +69,13 @@ export default function Admin() {
                 {cuentas.map(({ u, c, convenio }) => (
                   <tr key={u.id} className="border-b border-black/5">
                     <td className="py-2.5 font-bold">{u.nombre} <span className="font-normal text-black/50">· {u.titular}</span></td>
-                    <td>{c.alCorriente ? <span className="rounded-full bg-menta px-2.5 py-1 text-xs font-bold text-mar">🟢 Al corriente</span>
+                    <td>{c.alCorriente && !c.sinPendientes ? <span className="rounded-full bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-800">🔵 Por pagar, en plazo</span>
+                      : c.alCorriente ? <span className="rounded-full bg-menta px-2.5 py-1 text-xs font-bold text-mar">🟢 Al corriente</span>
                       : convenio ? <span className="rounded-full bg-sol/40 px-2.5 py-1 text-xs font-bold">🤝 Con convenio</span>
                       : c.procedeEjecutiva ? <span className="rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-700">🔴 {c.ordinariasPendientes} cuotas vencidas</span>
                       : <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">🟡 Atrasado</span>}</td>
                     <td className="text-right">{pesos(c.capitalPendiente)}</td><td className="text-right">{pesos(c.interesPendiente)}</td><td className="text-right font-extrabold">{pesos(c.total)}</td>
-                    <td className="text-right">{!c.alCorriente && (
+                    <td className="text-right">{!c.sinPendientes && (
                       <span className="inline-flex gap-1">
                         <button onClick={() => abrirAviso(u, true)} className="rounded-full bg-coral px-3 py-1.5 text-xs font-bold text-white">💌 Aviso amable</button>
                         {c.procedeEjecutiva && !convenio && <Link href={`/abogado?u=${u.id}`} className="rounded-full bg-mar px-3 py-1.5 text-xs font-bold text-white">⚖️ Expediente</Link>}
