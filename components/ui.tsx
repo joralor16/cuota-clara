@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { cita, FUENTE_LEY, FUENTE_DECRETO, NOMBRE_LEY } from "@/lib/ley";
 import { CONDOMINIO } from "@/lib/datos";
@@ -8,6 +9,7 @@ import { Logo } from "./arte";
 
 export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
   const { reiniciar } = useTienda();
+  const ruta = usePathname();
   return (
     <header className="no-imprimir sticky top-0 z-30 border-b border-black/5 bg-arena/85 backdrop-blur">
       <div className="bg-mar px-4 py-1 text-center text-[11px] font-semibold text-white/90 sm:text-xs">🧪 Demostración con datos inventados · en un condominio real cada vecino entra con su cuenta y ve solo lo suyo · <Link href="/privacidad" className="underline">Privacidad</Link></div>
@@ -20,8 +22,11 @@ export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
           {emoji} {rol} · {CONDOMINIO.nombre}
         </span>
         <nav className="ml-auto flex items-center gap-0 overflow-x-auto whitespace-nowrap text-[12.5px] font-semibold sm:text-sm">
-          {[["/vecino", "Vecino"], ["/admin", "Admin"], ["/operacion", "Operación"], ["/asamblea", "Asamblea"], ["/informes", "Informes"], ["/cumplimiento", "A-Z"], ["/abogado", "Abogado"], ["/ley", "Ley"]].map(([h, n]) => (
-            <Link key={h} href={h} className="rounded-full px-2 py-1.5 hover:bg-white sm:px-2.5">{n}</Link>
+          {[["/vecino", "🏡", "Vecino"], ["/admin", "📊", "Admin"], ["/operacion", "🛠️", "Edificio"], ["/asamblea", "🗳️", "Asamblea"], ["/informes", "📑", "Informes"], ["/cumplimiento", "🧭", "En regla"], ["/abogado", "⚖️", "Abogado"], ["/ley", "📖", "Ley"]].map(([h, e, n]) => (
+            <Link key={h} href={h} aria-current={ruta === h ? "page" : undefined}
+              className={`flex flex-col items-center rounded-2xl px-2 py-1 leading-tight transition sm:px-2.5 ${ruta === h ? "bg-mar text-white" : "hover:bg-white"}`}>
+              <span className="text-lg">{e}</span><span className="text-[11px] sm:text-xs">{n}</span>
+            </Link>
           ))}
           <button onClick={() => { if (confirm("¿Volver a los datos de ejemplo del inicio?")) reiniciar(); }}
             title="Reiniciar la demostración" className="rounded-full px-2 py-1.5 text-black/40 hover:bg-white hover:text-black">↺</button>

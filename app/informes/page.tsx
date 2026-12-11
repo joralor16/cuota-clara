@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { useState } from "react";
 import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components/ui";
 import { Imprimir } from "@/components/documentos";
@@ -47,6 +48,7 @@ export default function Informes() {
           <h1 className="text-3xl font-extrabold tracking-tight text-mar">Informes que se escriben solos 📑</h1>
           <p className="text-black/60">Lo que antes tomaba días de Excel, sale con un toque y con los mismos números que ven los vecinos. Sin maquillaje posible.</p>
         </div>
+        <Pasos titulo="Aquí salen los informes solos" pasos={[["🚦", "Mira los cinco semáforos del mes."], ["👀", "Toca «Generar informe» para el Comité."], ["🖨️", "Imprímelo o guárdalo como PDF."]]} />
         <Tarjeta>
           <h2 className="text-lg font-extrabold text-mar">Tablero del mes</h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">

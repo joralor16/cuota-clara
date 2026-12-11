@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { useMemo, useState } from "react";
 import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components/ui";
 import { Imprimir } from "@/components/documentos";
@@ -65,6 +66,7 @@ export default function Asamblea() {
           <h1 className="text-3xl font-extrabold tracking-tight text-mar">Asamblea blindada 🛡️</h1>
           <p className="text-black/60">Una asamblea mal convocada o sin quórum se puede impugnar y tira todos sus acuerdos. Aquí la app revisa cada requisito de ley antes de que pase.</p>
         </div>
+        <Pasos titulo="Aquí haces una junta de vecinos que sí vale" pasos={[["📜", "Llena los datos: la app te dice si la convocatoria está bien."], ["✋", "Marca quién llegó: la app cuenta si ya se puede empezar."], ["🗳️", "Anota los votos y la app arma el acta."]]} />
         <div className="no-imprimir flex gap-1.5 overflow-x-auto">
           {PASOS.map((p, i) => (
             <button key={p} onClick={() => setPaso(i)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-bold ${i === paso ? "bg-mar text-white" : "bg-white hover:bg-menta"}`}>{p}</button>

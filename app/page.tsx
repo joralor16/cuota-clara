@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CONDOMINIO } from "@/lib/datos";
 import { Logo } from "@/components/arte";
+import { Bienvenida } from "@/components/guia";
 
 const PUERTAS = [
   { href: "/vecino", emoji: "🏡", titulo: "Soy vecino", texto: "Veo en qué se gastó cada peso, pago en un toque y gano medallas.", tono: "bg-coral text-white" },
@@ -12,6 +13,7 @@ const PUERTAS = [
 export default function Inicio() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-8 sm:py-14">
+      <Bienvenida />
       <div className="flex items-center gap-2 font-extrabold text-mar">
         <Logo lado={42} />
         <span className="text-xl tracking-tight">Cuota Clara</span>

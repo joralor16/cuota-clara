@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { useState } from "react";
 import Link from "next/link";
 import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components/ui";
@@ -48,6 +49,7 @@ export default function Admin() {
     <>
       <Encabezado rol="Administración" emoji="📊" />
       <main className="mx-auto max-w-6xl space-y-4 px-4 py-5">
+        <Pasos titulo="Aquí cuidas el dinero de todos" pasos={[["🚦", "Mira el semáforo: verde es que casi todos pagan."], ["💌", "A quien debe, mándale un aviso amable con un toque."], ["🧾", "Anota cada gasto: los vecinos lo ven al instante."]]} />
         <div className="grid gap-4 lg:grid-cols-3">
           <Tarjeta className="lg:col-span-1">
             <p className="text-sm font-semibold text-black/50">Salud del condominio</p>

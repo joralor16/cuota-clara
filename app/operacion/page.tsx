@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { useEffect, useState } from "react";
 import { Encabezado, Tarjeta, Boton, Pie } from "@/components/ui";
 import { useTienda, fechaBonita, ahoraISO } from "@/lib/store";
@@ -39,6 +40,7 @@ export default function Operacion() {
           <h1 className="text-3xl font-extrabold tracking-tight text-mar">El edificio, funcionando 🛠️</h1>
           <p className="text-black/60">Lo que se rompe se reporta en un toque y tiene reloj; lo que no debe romperse tiene calendario; y nadie entra sin pase.</p>
         </div>
+        <Pasos titulo="Aquí el edificio se mantiene funcionando" pasos={[["🔧", "Anota lo que se descompuso: empieza a correr su reloj."], ["🗓️", "Revisa qué mantenimiento toca y márcalo como hecho."], ["🚪", "Valida el código de las visitas y aparta espacios."]]} />
         <div className="grid grid-cols-3 gap-3">
           {[["Reportes resueltos a tiempo", `${aTiempo}%`, aTiempo >= 90], ["Mantenimiento preventivo al día", `${prev}%`, prev === 100], ["Reportes abiertos", String(tickets.length - cerrados.length), tickets.length - cerrados.length <= 2]].map(([n, v, ok]) => (
             <div key={n as string} className="rounded-2xl bg-white p-3 sm:p-4"><div className="text-xs font-semibold text-black/50">{n}</div><div className={`text-2xl font-extrabold sm:text-3xl ${ok ? "text-mar" : "text-coral"}`}>{ok ? "🟢" : "🟡"} {v}</div></div>

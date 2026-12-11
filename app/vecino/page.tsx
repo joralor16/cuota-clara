@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { useMemo, useState } from "react";
 import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Confeti, Dona, Pie } from "@/components/ui";
 import { Recibo, Constancia, ConvenioDoc, Imprimir } from "@/components/documentos";
@@ -127,6 +128,7 @@ export default function Vecino() {
           )}
         </Tarjeta>
 
+        <Pasos titulo="Aquí ves tu dinero y pagas" pasos={[["💚", "Toca el botón grande para pagar tu cuota."], ["🔎", "Toca «Mi dinero» para ver en qué se gastó."], ["🔧", "Si algo falla o viene una visita, toca su dibujo."]]} cerrada />
         {/* Botones grandes: todo a un toque, sin leer menús */}
         <nav className="no-imprimir grid grid-cols-5 gap-2">
           {[["#cuota", "🔎", "Mi dinero"], ["#ayuda", "🔧", "Reportar"], ["#ayuda", "🎟️", "Visitas"], ["#papeles", "📂", "Papeles"], ["#voz", "🗳️", "Opinar"]].map(([h, e, n]) => (

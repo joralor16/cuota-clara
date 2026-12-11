@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { useEffect, useState } from "react";
 import { Encabezado, Tarjeta, Fundamento, Dona, Pie } from "@/components/ui";
 import { useTienda, fechaBonita } from "@/lib/store";
@@ -54,6 +55,7 @@ export default function Cumplimiento() {
           </Tarjeta>
         </div>
 
+        <Pasos titulo="Aquí revisas si el condominio está en regla" pasos={[["🧭", "Mira el porcentaje: 100 es todo en orden."], ["⛔", "Lo rojo es lo que falta. Márcalo cuando lo tengas."], ["⚖️", "Toca «Ver artículo» para leer qué dice la ley."]]} />
         {ETAPAS.map((e) => (
           <Tarjeta key={e.letra}>
             <h2 className="flex items-center gap-3 text-xl font-extrabold text-mar"><span className="grid h-10 w-10 place-items-center rounded-xl bg-mar text-white">{e.letra}</span>{e.emoji} {e.nombre}</h2>

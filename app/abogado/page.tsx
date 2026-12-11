@@ -1,4 +1,5 @@
 "use client";
+import { Pasos } from "@/components/guia";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components/ui";
@@ -45,6 +46,7 @@ function Abogado() {
           <h1 className="text-3xl font-extrabold tracking-tight text-mar">Expediente de cobro, sin armarlo a mano</h1>
           <p className="text-black/60">La app revisa los requisitos del artículo 43 y deja el estado de cuenta listo para firma. Tú decides si se demanda.</p>
         </div>
+        <Pasos titulo="Aquí preparas el cobro en juzgado" pasos={[["👆", "Elige al vecino que debe."], ["✅", "Marca los requisitos que ya tienes: la app revisa el resto."], ["📑", "Abre el estado de cuenta, imprímelo y a firma."]]} />
         <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
           <Tarjeta className="!p-3">
             <p className="px-2 pb-2 text-xs font-bold uppercase tracking-wider text-black/40">Unidades con adeudo</p>
