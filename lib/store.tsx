@@ -30,7 +30,7 @@ const Ctx = createContext<Tienda | null>(null);
 export function Proveedor({ children }: { children: ReactNode }) {
   const [datos, setDatos] = useState<Datos>(() => datosIniciales());
   const [listo, setListo] = useState(false);
-  const hoy = hoyISO();
+  const [hoy, setHoy] = useState("2026-12-11");
 
   useEffect(() => {
     try {
@@ -40,6 +40,7 @@ export function Proveedor({ children }: { children: ReactNode }) {
         if (d.version === datosIniciales().version) setDatos(d);
       }
     } catch {}
+    setHoy(hoyISO());
     setListo(true);
   }, []);
   useEffect(() => {
@@ -72,7 +73,7 @@ export function Proveedor({ children }: { children: ReactNode }) {
     guardarRecordatorio: (r) => setDatos((d) => ({ ...d, recordatorios: [{ ...r, id: id("R"), fecha: hoy }, ...d.recordatorios] })),
     votar: (unidadId, opcion) => setDatos((d) => ({ ...d, votos: { ...d.votos, [unidadId]: opcion } })),
     marcarFirma: (unidadId, campo, valor) => setDatos((d) => ({
-      ...d, firmas: { ...d.firmas, [unidadId]: { administrador: false, presidente: false, acta: false, ...d.firmas[unidadId], [campo]: valor } },
+      ...d, firmas: { ...d.firmas, [unidadId]: { ...(d.firmas[unidadId] ?? { administrador: false, presidente: false, acta: false }), [campo]: valor } },
     })),
     reiniciar: () => setDatos(datosIniciales()),
   }), [datos, listo, hoy]);
