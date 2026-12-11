@@ -4,6 +4,7 @@ import { CONDOMINIO } from "@/lib/datos";
 const PUERTAS = [
   { href: "/vecino", emoji: "🏡", titulo: "Soy vecino", texto: "Veo en qué se gastó cada peso, pago en un toque y gano medallas.", tono: "bg-coral text-white" },
   { href: "/admin", emoji: "📊", titulo: "Soy administración", texto: "Semáforo del condominio, gastos a la vista y avisos amables.", tono: "bg-mar text-white" },
+  { href: "/asamblea", emoji: "🗳️", titulo: "Asamblea blindada", texto: "Convocatoria, quórum, votación y acta revisados contra la ley, para que nadie la impugne.", tono: "bg-white text-mar" },
   { href: "/abogado", emoji: "⚖️", titulo: "Soy abogada o abogado", texto: "Estado de cuenta listo para cobro, con los requisitos de ley revisados.", tono: "bg-sol text-tinta" },
 ];
 
@@ -23,11 +24,11 @@ export default function Inicio() {
         </h1>
         <p className="mt-5 max-w-2xl text-lg text-black/65">
           Nadie paga contento lo que no entiende. Cuota Clara enseña cada peso con su comprobante, avisa con cariño,
-          ayuda al que se atrasó a ponerse al día y deja al abogado el expediente de cobro listo, todo con la ley de Quintana Roo a la vista.
+          ayuda al que se atrasó a ponerse al día, blinda las asambleas y deja al abogado el expediente de cobro listo, todo con la ley de Quintana Roo a la vista.
         </p>
       </div>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {PUERTAS.map((p, i) => (
           <Link key={p.href} href={p.href} style={{ animationDelay: `${i * 90}ms` }}
             className={`entra group flex flex-col rounded-3xl p-6 shadow-lg transition hover:-translate-y-1 ${p.tono}`}>
@@ -39,12 +40,13 @@ export default function Inicio() {
         ))}
       </div>
 
-      <div className="mt-10 grid gap-3 text-sm sm:grid-cols-4">
+      <div className="mt-10 grid gap-3 text-sm sm:grid-cols-5">
         {[
           ["🔎", "Cada peso, con comprobante", "Art. 36, fracción X"],
           ["🧮", "Interés simple, nunca sobre interés", "Art. 43, primer párrafo"],
           ["🤝", "Convenio de pago en un minuto", "Art. 43, segundo párrafo"],
           ["📑", "Estado de cuenta para vía ejecutiva", "Art. 43, tercer párrafo"],
+          ["🗳️", "Quórum y voto sin errores", "Arts. 28, 29, 30 y 32"],
         ].map(([e, t, a]) => (
           <div key={t} className="rounded-2xl bg-white p-4">
             <div className="text-2xl">{e}</div>

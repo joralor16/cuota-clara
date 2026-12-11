@@ -49,7 +49,7 @@ const UNIDADES: Unidad[] = [
   ["201", "Valeria"], ["202", "Andrés"], ["203", "Camila"], ["204", "Héctor"],
   ["301", "Fernanda"], ["302", "Luis"], ["303", "Daniela"], ["401", "Tomás"],
 ].map(([n, titular], i) => {
-  const grande = i % 4 === 3 || n === "401";
+  const grande = i % 4 === 3 || n === "301"; // 4 unidades de 10 % + 8 de 7.5 % = 100 % del proindiviso
   return { id: n, nombre: `Depa ${n}`, titular, indiviso: grande ? 10 : 7.5, cuota: grande ? 3600 : 2700 };
 });
 
@@ -128,7 +128,7 @@ export function datosIniciales(): Datos {
   ];
 
   return {
-    version: 4, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
+    version: 5, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
     votos: { "101": "solar", "102": "juegos", "201": "solar", "202": "gym", "203": "juegos", "301": "solar", "303": "juegos" },
     firmas: {},
   };

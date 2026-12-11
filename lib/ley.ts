@@ -81,6 +81,76 @@ export const CITAS: Cita[] = [
       "Los créditos que se originen por obligaciones contenidas en las escrituras constitutivas y de traslación de dominio, por el Reglamento del Condominio o por esta Ley y demás disposiciones aplicables, así como el pago de cuotas o cualquier otra obligación en numerario, quedan garantizados preferentemente por la Unidad de Propiedad Exclusiva respectiva, en la inteligencia de que su prelación queda sujeta a lo dispuesto de esta Ley y que, en todo caso, sólo tendrá derecho preferente el crédito por pensión alimenticia, aunque la Unidad de Propiedad Exclusiva se transmita a terceros. Todo interesado podrá obtener del Administrador una liquidación de los adeudos pendientes, la que sólo surtirá efectos legales si va suscrita por el presidente del Comité de Vigilancia o quien la sustituya.",
   },
   {
+    clave: "30-I",
+    articulo: "Artículo 30, fracción I",
+    paraQue: "Lo que toda convocatoria debe decir; la app no deja que falte nada.",
+    texto:
+      "I. La convocatoria deberá indicar el tipo de reunión de la Asamblea de que se trate, la modalidad, los requisitos a cumplir por los participantes, el lugar en donde se realizará dentro del condominio, o en su caso el establecido por el Reglamento, pero en ningún caso fuera del municipio en que se ubica el condominio, así como la fecha y hora en que se celebrará, incluyendo el orden del día y quien convoca;",
+  },
+  {
+    clave: "30-II",
+    articulo: "Artículo 30, fracción II",
+    paraQue: "Los plazos: 15 días naturales, 30 minutos y 10 minutos.",
+    texto:
+      "II. Entre la primera convocatoria y la celebración de la reunión de la Asamblea, deberá mediar el plazo mínimo que al efecto fije el Reglamento del Condominio o en su defecto, dicho plazo no será menor de quince días naturales. Entre la segunda convocatoria y la celebración de la reunión de la Asamblea respectiva, deberá mediar un plazo mínimo de 30 minutos y entre la tercera o ulterior convocatoria, diez minutos de anticipación.",
+  },
+  {
+    clave: "30-III",
+    articulo: "Artículo 30, fracción III",
+    paraQue: "Cómo se notifica para que nadie pueda decir «a mí no me avisaron».",
+    texto:
+      "III.- Los Condóminos o sus representantes, serán notificados mediante la entrega en forma fehaciente, de la convocatoria respectiva, en la Unidad de Propiedad Exclusiva que le corresponda o mediante correo electrónico que hayan indicado para tal efecto, debiendo quedar constancia de dicha notificación en la administración del Condominio. Además, el convocante deberá fijar la convocatoria en cinco o más lugares visibles del Condominio, o en los expresamente establecidos en el Reglamento, en la fecha en que se expida, debiendo levantar acta circunstanciada de lo anterior, firmada por la persona que convoca, por un miembro del comité de vigilancia y tres Condóminos, o en su defecto levantar dicha acta circunstanciada ante la fe de notario público.",
+  },
+  {
+    clave: "29",
+    articulo: "Artículo 29",
+    paraQue: "El quórum que la app mide en vivo.",
+    texto:
+      "En el procedimiento para la celebración de las Asambleas según sea el caso, deberán cumplirse las siguientes disposiciones: Cuando la asamblea se celebre en virtud de primera convocatoria, se requerirá de un quórum de 75% del proindiviso del condominio; cuando se realice por segunda convocatoria, el quórum será por lo menos del 51 % del proindiviso del condominio. En caso de tercera o ulterior convocatoria, la asamblea se declarará legalmente instalada con los Condóminos que asistan y las resoluciones se tomarán por mayoría de los presentes.",
+  },
+  {
+    clave: "32-2",
+    articulo: "Artículo 32, segundo párrafo",
+    paraQue: "Quien debe puede asistir y opinar, pero su indiviso no cuenta ni vota.",
+    texto:
+      "Sin embargo, el condómino cuyo derecho de voto esté suspendido, su representante, o en su caso, el ocupante debidamente facultado, podrá asistir libremente a las Asambleas y emitir su opinión respecto de los asuntos que se ventilen en las mismas. En este supuesto, el indiviso que corresponda a la Unidad de Propiedad Exclusiva cuyo propietario u ocupante haya incumplido, no será considerado para los efectos de la instalación de la Asamblea, ni podrá tener derecho a voto.",
+  },
+  {
+    clave: "28-VI",
+    articulo: "Artículo 28, fracción VI",
+    paraQue: "Cuánto vale cada voto.",
+    texto:
+      "VI. El valor del voto de cada condómino, ya sea que su participación en la reunión de la Asamblea sea presencial o a distancia, será igual al porcentaje del indiviso que le corresponde y que figure en la Escritura Constitutiva y en el instrumento público correspondiente en que conste su propiedad. En los casos de elección, reelección o remoción del Administrador, de los integrantes de la administración o del Comité de Vigilancia, a cada unidad de propiedad exclusiva habitacional corresponderá un sólo voto, inclusive aquellos de uso mixto que cuenten con unidades para su uso habitacional o habitacional-turístico. […]",
+  },
+  {
+    clave: "28-VIII",
+    articulo: "Artículo 28, fracción VIII, primer párrafo",
+    paraQue: "Cómo se gana una votación.",
+    texto:
+      "VIII. Las resoluciones de la Asamblea se tomarán por mayoría simple de votos de los presentes en la reunión celebrada, excepto en los casos en que la presente Ley, la Asamblea y el Reglamento del Condominio, sin contravenir a ésta, prescriban una mayoría especial.",
+  },
+  {
+    clave: "28-XII",
+    articulo: "Artículo 28, fracciones XII (primer párrafo) y XIII (primer párrafo)",
+    paraQue: "Quién firma el acta, en qué orden, y el deber de informar a cada vecino.",
+    texto:
+      "XII. El secretario transcribirá el acta de la reunión de la Asamblea en el libro que para tal efecto haya autorizado la Asamblea. Las actas, por su parte, serán autorizadas, y en este orden, por el propio secretario, el presidente de debates de la asamblea, los escrutadores y los miembros del comité de vigilancia en caso de que asistan, y en su caso por notario público. […] XIII. El secretario tendrá siempre a la vista de los Condóminos, el libro de actas e informará por escrito a cada uno las resoluciones que adopte la Asamblea.",
+  },
+  {
+    clave: "28-V",
+    articulo: "Artículo 28, fracción V, primer párrafo",
+    paraQue: "La asamblea también puede ser a distancia.",
+    texto:
+      "V. Las reuniones de la Asamblea, ya sea ordinarias o extraordinarias, podrán celebrase de manera presencial y/o a distancia mediante el uso de plataformas digitales.",
+  },
+  {
+    clave: "28-2",
+    articulo: "Artículo 28, segundo párrafo, y artículo 31, fracción I",
+    paraQue: "Cambiar la escritura o el reglamento solo se puede en reunión extraordinaria.",
+    texto:
+      "Serán reuniones ordinarias de la asamblea aquellas que se convoquen para tratar los asuntos a que se refiere el artículo 31 de esta Ley, con excepción de la fracción I, que deberá tratarse en reunión extraordinaria de la asamblea […]. Artículo 31.- La asamblea de Condóminos tendrá las siguientes facultades: I.- Modificar la Escritura Constitutiva del Condominio y aprobar o reformar el Reglamento del mismo, debiéndose inscribir éstas en el Registro Público de la Propiedad en los casos y condiciones que prevean la una y el otro;",
+  },
+  {
     clave: "D240",
     articulo: "Decreto 240 del Congreso de Quintana Roo (Declaratoria del Código Nacional de Procedimientos Civiles y Familiares)",
     paraQue: "Dice con qué código se tramita hoy el cobro de cuotas en Cancún.",

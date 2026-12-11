@@ -8,12 +8,13 @@ En los condominios de Cancún, Quintana Roo, la gente no paga contenta porque **
 
 ## La solución
 
-Una sola app con tres puertas, tan sencilla que la usa un niño de 10 años:
+Una sola app con cuatro puertas, tan sencilla que la usa un niño de 10 años:
 
 | Puerta | Qué hace | Fundamento |
 |---|---|---|
 | 🏡 **Vecino** | Ve su cuota **peso por peso** con el comprobante de cada gasto, paga en un toque (con recibo y confeti), junta racha y medallas por pagar a tiempo, lee lo que se logró con las cuotas y opina qué mejorar. Si se atrasó, arma **su convenio de pago en un minuto**. Si está al corriente, baja su **constancia de no adeudo**. | Art. 36 fr. IX y X; arts. 32, 43 y 46 |
 | 📊 **Administración** | Semáforo de salud del condominio, estado del mes, registro de gastos que todos ven al instante, muro de avisos y **aviso amable** de pago por WhatsApp con bitácora. | Art. 36 fr. VII y X |
+| 🗳️ **Asamblea blindada** | Resuelve el problema legal más común de las asambleas: que las impugnen. La app **revisa la convocatoria** contra la ley (contenido, 15 días naturales, tipo de reunión), genera la convocatoria con sus tres horarios, lleva el **quórum en vivo** (75 %, 51 % o los que asistan), **quita sola del quórum y del voto a quien debe cuotas**, cuenta la **votación por indiviso** (o un voto por unidad en elecciones), arma el **acta** con las firmas en el orden legal e informa los acuerdos a cada vecino. | Arts. 28, 29, 30, 31 fr. I y 32 |
 | ⚖️ **Abogada o abogado** | Expediente de cobro por unidad: la app **revisa sola los requisitos del artículo 43** (tres cuotas ordinarias o una extraordinaria, firmas, recibos, acta certificada), calcula intereses simples, aplica los pagos en el orden de ley y deja el **estado de cuenta con sus recibos pendientes listo para firma e impresión**. Indica además con qué código se tramita hoy el cobro en Cancún. | Art. 43; arts. 42 fr. I y 49; Decreto 240 |
 
 Cada dato legal de la pantalla tiene un botón ⚖️ que abre **el artículo literal** y la liga a la fuente oficial.
@@ -27,6 +28,7 @@ Reglas que el motor aplica (archivo `lib/motor.ts`, con pruebas en `lib/motor.te
 
 1. **Interés simple, no capitalizable** (art. 43, primer párrafo): se calcula por día sobre el saldo de cada cuota, nunca sobre intereses.
 2. **Orden de aplicación de pagos** (art. 43, segundo párrafo): primero intereses, luego cuotas ordinarias, extraordinarias y fondo de reserva, de la más antigua a la más nueva.
+4. **Asambleas** (arts. 28, 29, 30 y 32): quórum por convocatoria, indiviso con voto suspendido por adeudo, voto por indiviso o por unidad, mayoría simple de los presentes y revisión de la convocatoria.
 3. **Procedencia de la vía ejecutiva** (art. 43, tercer párrafo): solo con tres cuotas ordinarias o una extraordinaria pendientes, y con el estado de cuenta suscrito por el Administrador y el Presidente del Comité de Vigilancia, los recibos pendientes y la copia certificada del acta o del Reglamento.
 
 Los textos literales están en `lib/ley.ts` y se ven en la página `/ley` de la app.

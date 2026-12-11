@@ -258,3 +258,59 @@ export function rachaPuntual(unidadId: string, cargos: Cargo[], pagos: Pago[], h
   }
   return racha;
 }
+
+// ───────────── Asambleas (arts. 28, 29, 30 y 32 de la misma Ley) ─────────────
+
+export type Asistente = { unidadId: string; indiviso: number; presente: boolean; votoSuspendido: boolean };
+
+/**
+ * Quórum de instalación (art. 29): 75 % del proindiviso en primera convocatoria,
+ * 51 % en segunda; en tercera o ulterior, con quienes asistan.
+ * El indiviso de quien tiene el voto suspendido por adeudo no se considera para la
+ * instalación (art. 32, segundo párrafo). Cálculo conservador: el porcentaje se mide
+ * contra el 100 % del proindiviso del condominio.
+ */
+export function quorum(asistentes: Asistente[], convocatoria: 1 | 2 | 3) {
+  const presenteValido = centavos(asistentes.filter((a) => a.presente && !a.votoSuspendido).reduce((s, a) => s + a.indiviso, 0));
+  const suspendidoPresente = centavos(asistentes.filter((a) => a.presente && a.votoSuspendido).reduce((s, a) => s + a.indiviso, 0));
+  const requerido = convocatoria === 1 ? 75 : convocatoria === 2 ? 51 : 0;
+  const instalada = convocatoria === 3 ? presenteValido > 0 : presenteValido >= requerido;
+  return { presenteValido, suspendidoPresente, requerido, instalada, falta: Math.max(0, centavos(requerido - presenteValido)) };
+}
+
+export type Voto = "favor" | "contra" | "abstencion";
+
+/**
+ * Resultado de un punto (art. 28): el voto vale el indiviso (fr. VI); en elección o remoción
+ * de administrador o comités, un voto por unidad habitacional (fr. VI, 2º párr.).
+ * Se aprueba por mayoría simple de votos de los presentes (fr. VIII).
+ */
+export function resultadoVotacion(asistentes: Asistente[], votos: Record<string, Voto | undefined>, porUnidad: boolean) {
+  const validos = asistentes.filter((a) => a.presente && !a.votoSuspendido);
+  const peso = (a: Asistente) => (porUnidad ? 1 : a.indiviso);
+  const suma = (v: Voto) => centavos(validos.filter((a) => votos[a.unidadId] === v).reduce((s, a) => s + peso(a), 0));
+  const favor = suma("favor"), contra = suma("contra"), abstencion = suma("abstencion");
+  const presentes = centavos(validos.reduce((s, a) => s + peso(a), 0));
+  const sinVotar = centavos(presentes - favor - contra - abstencion);
+  return { favor, contra, abstencion, sinVotar, presentes, aprobado: presentes > 0 && favor > presentes / 2, completa: sinVotar <= 0.001 };
+}
+
+/** Revisa una convocatoria contra el art. 30, fracciones I y II, y el art. 28 (tipo de reunión). */
+export function revisarConvocatoria(c: {
+  tipo: "ordinaria" | "extraordinaria"; modalidad: string; lugar: string; fecha: string; hora: string;
+  ordenDelDia: string[]; convoca: string; hoy: string; plazoReglamento?: number; urgente?: boolean;
+}) {
+  const plazo = c.plazoReglamento ?? 15;
+  const dias = c.fecha ? diasEntre(c.hoy, c.fecha) : -1;
+  const tocaEstatutos = c.ordenDelDia.some((p) => /reglamento|escritura constitutiva/i.test(p) && /modific|reform|aprob|cambi/i.test(p));
+  return [
+    { ok: !!c.tipo, regla: "Indica el tipo de reunión", fundamento: "30-I" },
+    { ok: !!c.modalidad, regla: "Indica la modalidad (presencial, a distancia o mixta)", fundamento: "30-I" },
+    { ok: c.lugar.trim().length > 3, regla: "Indica el lugar, dentro del condominio o del municipio", fundamento: "30-I" },
+    { ok: !!c.fecha && !!c.hora, regla: "Indica fecha y hora", fundamento: "30-I" },
+    { ok: c.ordenDelDia.filter((p) => p.trim()).length > 0, regla: "Incluye el orden del día", fundamento: "30-I" },
+    { ok: c.convoca.trim().length > 2, regla: "Dice quién convoca", fundamento: "30-I" },
+    { ok: c.urgente || dias >= plazo, regla: c.urgente ? "Caso de suma urgencia: anticipación que las circunstancias exijan" : `Hay al menos ${plazo} días naturales entre hoy y la reunión (${dias >= 0 ? `hay ${dias}` : "falta la fecha"})`, fundamento: "30-II" },
+    { ok: !tocaEstatutos || c.tipo === "extraordinaria", regla: "Si se modifica la escritura o el reglamento, la reunión es extraordinaria", fundamento: "28-2" },
+  ];
+}
