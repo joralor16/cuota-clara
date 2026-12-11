@@ -41,6 +41,7 @@ export default function Admin() {
   const [banco, setBanco] = useState("2026-12-11, 2700, CC-302\n2026-12-11, 3600, CC-204\n2026-12-10, 1500, DEPOSITO SIN REFERENCIA");
   const lineasBanco = conciliar(banco, datos.unidades.map((u) => u.id), datos.pagos);
   const buenas = lineasBanco.filter((l) => l.unidadId && !l.problema);
+  const [conciliados, setConciliados] = useState(0);
   const campo = "w-full rounded-xl border-2 border-black/10 px-3 py-2.5 outline-none focus:border-mar";
 
   return (
@@ -150,7 +151,8 @@ export default function Admin() {
             </ul>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <Boton disabled={!buenas.length} onClick={() => { t.aplicarConciliacion(buenas.map((l) => ({ unidadId: l.unidadId!, fecha: l.fecha, monto: l.monto, referencia: l.referencia }))); }}>Registrar {buenas.length} {buenas.length === 1 ? "pago reconocido" : "pagos reconocidos"}</Boton>
+            <Boton disabled={!buenas.length} onClick={() => { setConciliados(buenas.length); t.aplicarConciliacion(buenas.map((l) => ({ unidadId: l.unidadId!, fecha: l.fecha, monto: l.monto, referencia: l.referencia }))); }}>Registrar {buenas.length} {buenas.length === 1 ? "pago reconocido" : "pagos reconocidos"}</Boton>
+            {conciliados > 0 && <b className="rounded-full bg-menta px-3 py-1.5 text-sm text-mar">✅ Se registraron {conciliados} pagos y ya se aplicaron a cada cuenta</b>}
             <span className="text-xs text-black/50">Lo que no se reconoce queda marcado para revisarlo a mano; nada se duplica.</span>
           </div>
         </Tarjeta>

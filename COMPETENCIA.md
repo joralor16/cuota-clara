@@ -15,8 +15,11 @@ Consulta del 11 de diciembre de 2026. Solo se anota lo que dice la página de ca
 
 Otros nombres que aparecen en listados de software de condominios en México, sin revisar a detalle: Residentia, AdKondo, EdiPro, Mi Casita, Clubhaus, gCon, Nivel Condominios (gratis hasta 20 viviendas), Unitify.
 
-## Qué tienen todas y Cuota Clara todavía no
-Cobro real en línea, cuentas por vecino, app instalable desde la tienda, comprobante fiscal y reservas de amenidades.
+## Lo mejor de ellas que Cuota Clara ya incorporó (escrito desde cero)
+Reservas de áreas comunes, paquetería en caseta, pases de visita con código, reportes de mantenimiento, votaciones, muro de avisos, documentos del edificio, conciliación de transferencias por referencia y seguimiento de cobranza por etapas.
+
+## Qué tienen ellas y Cuota Clara todavía no
+Cobro real en línea, cuentas por vecino con contraseña, app instalable desde la tienda y comprobante fiscal.
 
 ## Qué tiene Cuota Clara y ninguna página de las revisadas menciona
 - Estado de cuenta armado para **cobro ejecutivo**, con la revisión automática de los requisitos del artículo 43 de la Ley de Condominios de Quintana Roo.
