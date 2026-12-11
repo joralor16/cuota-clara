@@ -22,6 +22,13 @@ export const CITAS: Cita[] = [
       "Corresponderá al Administrador: […] X.- Entregar de manera mensual, bimestral o cuando así lo determine la Asamblea a cada condómino, recabando constancia de quien lo reciba, un estado de cuenta que muestre: a) Relación pormenorizada de cobranza y de los gastos del mes o meses anteriores efectuados con cargo al fondo de mantenimiento y administración; b) Estado consolidado que muestre los montos de las aportaciones y de cuotas pendientes de cubrirse. […] c) Saldo del fondo de mantenimiento y administración y fines para el que se destinará en el mes siguiente o, en su caso, monto y relación de adeudos por cubrirse; d) Saldo de las cuentas bancarias, de los recursos en inversiones, con mención de intereses, que obren en poder del Administrador; […]",
   },
   {
+    clave: "36-III",
+    articulo: "Artículo 36, fracción III",
+    paraQue: "Los libros y documentos del condominio pueden consultarse siempre.",
+    texto:
+      "III.- Recabar y conservar, mientras dure su gestión, los libros y la documentación relacionada con el Condominio, mismos que en todo tiempo podrán ser consultados por los Condóminos o sus representantes, haciendo entrega de ellos a las subsecuentes administraciones;",
+  },
+  {
     clave: "36-IX",
     articulo: "Artículo 36, fracción IX",
     paraQue: "Por eso cada pago genera su recibo al instante.",

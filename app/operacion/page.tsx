@@ -2,15 +2,15 @@
 import { useEffect, useState } from "react";
 import { Encabezado, Tarjeta, Boton, Pie } from "@/components/ui";
 import { useTienda, fechaBonita, ahoraISO } from "@/lib/store";
-import { EQUIPOS } from "@/lib/datos";
-import { estadoSLA, proximoServicio, HORAS_SLA, type Prioridad } from "@/lib/motor";
+import { EQUIPOS, AMENIDADES, TURNOS } from "@/lib/datos";
+import { estadoSLA, proximoServicio, puedeReservar, HORAS_SLA, type Prioridad } from "@/lib/motor";
 
 const PRIO: Record<Prioridad, { emoji: string; nombre: string; color: string }> = {
   emergencia: { emoji: "🚨", nombre: "Emergencia", color: "bg-red-100 text-red-700" },
   urgente: { emoji: "⚠️", nombre: "Urgente", color: "bg-amber-100 text-amber-800" },
   normal: { emoji: "🔧", nombre: "Normal", color: "bg-sky-100 text-sky-800" },
 };
-const PESTANAS = ["🔧 Reportes", "🗓️ Mantenimiento", "🚪 Accesos"];
+const PESTANAS = ["🔧 Reportes", "🗓️ Mantenimiento", "🚪 Accesos", "📅 Reservas", "📦 Paquetes"];
 
 export default function Operacion() {
   const t = useTienda();
@@ -21,6 +21,8 @@ export default function Operacion() {
   const [nuevo, setNuevo] = useState({ titulo: "", prioridad: "normal" as Prioridad, unidadId: "101" });
   const [codigo, setCodigo] = useState("");
   const [resultado, setResultado] = useState<null | boolean>(null);
+  const [rv, setRv] = useState({ unidadId: "101", amenidad: "Palapa", fecha: "", turno: "Tarde" });
+  const [pq, setPq] = useState({ unidadId: "101", descripcion: "" });
 
   const tickets = datos.tickets.map((k) => ({ k, s: estadoSLA(k.creado, k.prioridad, ahora, k.resuelto) }));
   const cerrados = tickets.filter((x) => x.k.estado === "resuelto");
@@ -117,6 +119,53 @@ export default function Operacion() {
                 ))}
               </ul>
               <p className="mt-2 text-xs text-black/50">Queda registro de quién autorizó cada entrada. Los datos de las visitas solo los ve la administración (art. 69).</p>
+            </Tarjeta>
+          </div>
+        )}
+        {tab === 3 && (() => {
+          const nueva = { ...rv, fecha: rv.fecha || hoy };
+          const r = puedeReservar(nueva, datos.reservas, hoy);
+          return (
+            <div className="grid gap-4 md:grid-cols-2">
+              <Tarjeta>
+                <h2 className="text-lg font-extrabold text-mar">Apartar un espacio común</h2>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  {AMENIDADES.map((a) => <button key={a.nombre} onClick={() => setRv({ ...rv, amenidad: a.nombre })} className={`rounded-2xl p-3 text-left font-bold ${rv.amenidad === a.nombre ? "bg-mar text-white" : "bg-arena"}`}><span className="text-2xl">{a.emoji}</span><br />{a.nombre}</button>)}
+                </div>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <input type="date" min={hoy} value={nueva.fecha} onChange={(e) => setRv({ ...rv, fecha: e.target.value })} className={campo} />
+                  <select className={campo} value={rv.turno} onChange={(e) => setRv({ ...rv, turno: e.target.value })}>{TURNOS.map((x) => <option key={x}>{x}</option>)}</select>
+                  <select className={campo} value={rv.unidadId} onChange={(e) => setRv({ ...rv, unidadId: e.target.value })}>{datos.unidades.map((u) => <option key={u.id} value={u.id}>{u.nombre}</option>)}</select>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-3"><Boton tono="coral" disabled={!r.ok} onClick={() => t.reservar(nueva)}>Apartar</Boton>{!r.ok && <span className="text-sm font-bold text-coral">{r.motivo}</span>}</div>
+                <p className="mt-2 text-xs text-black/50">Reglas iguales para todos: sin empalmes y máximo dos reservas vigentes por hogar. Las condiciones de uso las fija el Reglamento del condominio.</p>
+              </Tarjeta>
+              <Tarjeta>
+                <h2 className="text-lg font-extrabold text-mar">Calendario de reservas</h2>
+                <ul className="mt-2 space-y-2">{[...datos.reservas].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((x) => (
+                  <li key={x.id} className="flex items-center gap-3 rounded-2xl bg-arena p-3"><span className="text-2xl">{AMENIDADES.find((a) => a.nombre === x.amenidad)?.emoji}</span><span className="flex-1"><b>{x.amenidad}</b><span className="block text-xs text-black/50">{fechaBonita(x.fecha)} · {x.turno} · Depa {x.unidadId}</span></span><button onClick={() => t.cancelarReserva(x.id)} className="rounded-full px-2 text-black/40 hover:bg-white">✕</button></li>
+                ))}</ul>
+              </Tarjeta>
+            </div>
+          );
+        })()}
+
+        {tab === 4 && (
+          <div className="grid gap-4 md:grid-cols-2">
+            <Tarjeta>
+              <h2 className="text-lg font-extrabold text-mar">Caseta: llegó un paquete</h2>
+              <form className="mt-2 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); if (pq.descripcion.trim().length < 3) return; t.recibirPaquete(pq.unidadId, pq.descripcion.trim()); setPq({ ...pq, descripcion: "" }); }}>
+                <select className={campo} value={pq.unidadId} onChange={(e) => setPq({ ...pq, unidadId: e.target.value })}>{datos.unidades.map((u) => <option key={u.id} value={u.id}>{u.nombre}</option>)}</select>
+                <input className={`${campo} min-w-0 flex-1`} placeholder="Ej. Caja chica, sobre…" value={pq.descripcion} onChange={(e) => setPq({ ...pq, descripcion: e.target.value })} />
+                <Boton type="submit" disabled={pq.descripcion.trim().length < 3}>Registrar y avisar</Boton>
+              </form>
+              <p className="mt-2 text-xs text-black/50">El vecino lo ve al instante en su celular y queda registro de quién lo recibió y cuándo se entregó.</p>
+            </Tarjeta>
+            <Tarjeta>
+              <h2 className="text-lg font-extrabold text-mar">Paquetes en caseta</h2>
+              <ul className="mt-2 space-y-2">{datos.paquetes.map((x) => (
+                <li key={x.id} className="flex items-center gap-3 rounded-2xl bg-arena p-3"><span className="text-2xl">{x.entregado ? "✅" : "📦"}</span><span className="flex-1"><b>{x.descripcion}</b><span className="block text-xs text-black/50">Depa {x.unidadId} · llegó el {fechaBonita(x.fecha)}</span></span>{!x.entregado && <button onClick={() => t.entregarPaquete(x.id)} className="rounded-full bg-mar px-3 py-1.5 text-xs font-bold text-white">Entregado</button>}</li>
+              ))}</ul>
             </Tarjeta>
           </div>
         )}

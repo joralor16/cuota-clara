@@ -365,3 +365,54 @@ export function proximoServicio(ultimo: string, cadaDias: number, hoy: string) {
   const faltan = cadaDias - diasEntre(ultimo, hoy);
   return { faltan, alDia: faltan >= 0 };
 }
+
+// ───────────── Conciliación, reservas y escalera de cobranza ─────────────
+
+export type LineaBanco = { fecha: string; monto: number; referencia: string; unidadId?: string; problema?: string };
+
+/**
+ * Concilia líneas del estado de cuenta del banco. Cada unidad paga por transferencia a la cuenta
+ * del condominio con su referencia propia (CC-101, CC-204…): la app nunca toca el dinero, solo lo reconoce.
+ * Formato por línea: fecha, monto, referencia  (ej. "2026-12-11, 2700, CC-103").
+ */
+export function conciliar(texto: string, unidades: string[], yaRegistrados: Pago[]): LineaBanco[] {
+  return texto.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+    const p = l.split(/[,;\t]/).map((x) => x.trim());
+    const fecha = p[0] ?? "";
+    const monto = Number((p[1] ?? "").replace(/[$\s]/g, ""));
+    const referencia = (p[2] ?? "").toUpperCase();
+    const linea: LineaBanco = { fecha, monto, referencia };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return { ...linea, problema: "Fecha ilegible (usa AAAA-MM-DD)" };
+    if (!(monto > 0)) return { ...linea, problema: "Monto ilegible" };
+    const m = referencia.match(/CC-?(\d{3})/);
+    if (!m || !unidades.includes(m[1])) return { ...linea, problema: "Referencia sin unidad: revisar a mano" };
+    if (yaRegistrados.some((x) => x.unidadId === m[1] && x.fecha === fecha && x.monto === monto && x.medio.includes(referencia)))
+      return { ...linea, unidadId: m[1], problema: "Ya estaba registrado (no se duplica)" };
+    return { ...linea, unidadId: m[1] };
+  });
+}
+
+export type Reserva = { id: string; unidadId: string; amenidad: string; fecha: string; turno: string };
+/** Una amenidad no se puede reservar dos veces el mismo día y turno, ni en fecha pasada. */
+export function puedeReservar(nueva: Omit<Reserva, "id">, existentes: Reserva[], hoy: string): { ok: boolean; motivo?: string } {
+  if (nueva.fecha < hoy) return { ok: false, motivo: "Esa fecha ya pasó" };
+  if (existentes.some((r) => r.amenidad === nueva.amenidad && r.fecha === nueva.fecha && r.turno === nueva.turno))
+    return { ok: false, motivo: "Ese horario ya está apartado" };
+  if (existentes.filter((r) => r.unidadId === nueva.unidadId && r.fecha >= hoy).length >= 2)
+    return { ok: false, motivo: "Ya tienes dos reservas vigentes: deja lugar a tus vecinos" };
+  return { ok: true };
+}
+
+/**
+ * Escalera de cobranza: en qué peldaño va una unidad con adeudo.
+ * 1 aviso amable → 2 convenio → 3 justicia alternativa (arts. 64 y 65) → 4 vía ejecutiva (art. 43).
+ * No se sube de peldaño sin haber dejado constancia del anterior.
+ */
+export function peldanoCobranza(c: EstadoCuenta, avisos: number, tieneConvenio: boolean) {
+  if (c.totalVencido <= 0) return { peldano: 0, nombre: "Al corriente", siguiente: "Nada que cobrar" };
+  if (avisos === 0) return { peldano: 1, nombre: "Aviso amable", siguiente: "Mandar el primer aviso y dejarlo en la bitácora" };
+  if (tieneConvenio) return { peldano: 2, nombre: "Convenio firmado", siguiente: "Vigilar que pague cada parcialidad" };
+  if (!c.procedeEjecutiva) return { peldano: 2, nombre: "Convenio", siguiente: "Ofrecer convenio de pago; aún no procede la vía ejecutiva" };
+  if (avisos < 2) return { peldano: 3, nombre: "Justicia alternativa", siguiente: "Segundo aviso e invitación al Centro de Justicia Alternativa" };
+  return { peldano: 4, nombre: "Vía ejecutiva", siguiente: "Reunir firmas y acta certificada y presentar la demanda" };
+}

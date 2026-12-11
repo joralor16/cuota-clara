@@ -159,3 +159,31 @@ test("libro sellado: cambiar un monto rompe la cadena desde ese renglón", async
   assert.equal(await verificar(libro, huellas), -1);
   assert.equal(await verificar([libro[0], { ...libro[1], monto: 250 }, libro[2]], huellas), 1);
 });
+
+import { conciliar, puedeReservar, peldanoCobranza } from "./motor.ts";
+
+test("conciliación: reconoce la referencia, no duplica y separa lo ilegible", () => {
+  const ya: Pago[] = [{ id: "x", unidadId: "101", fecha: "2026-12-02", monto: 2700, medio: "Transferencia conciliada CC-101" }];
+  const r = conciliar("2026-12-11, 2700, CC-103\n2026-12-02, 2700, cc-101\n2026-12-11, 500, SIN REF\nhola", ["101", "103"], ya);
+  assert.equal(r[0].unidadId, "103"); assert.equal(r[0].problema, undefined);
+  assert.match(r[1].problema!, /Ya estaba/);
+  assert.match(r[2].problema!, /Referencia/);
+  assert.match(r[3].problema!, /Fecha/);
+});
+
+test("reservas: sin empalmes, sin fechas pasadas y máximo dos vigentes por unidad", () => {
+  const ex = [{ id: "1", unidadId: "201", amenidad: "Palapa", fecha: "2026-12-13", turno: "Tarde" }];
+  assert.equal(puedeReservar({ unidadId: "101", amenidad: "Palapa", fecha: "2026-12-13", turno: "Tarde" }, ex, "2026-12-11").ok, false);
+  assert.equal(puedeReservar({ unidadId: "101", amenidad: "Palapa", fecha: "2026-12-13", turno: "Noche" }, ex, "2026-12-11").ok, true);
+  assert.equal(puedeReservar({ unidadId: "101", amenidad: "Asador", fecha: "2026-12-01", turno: "Noche" }, ex, "2026-12-11").ok, false);
+});
+
+test("escalera de cobranza: no se salta peldaños", () => {
+  const moroso = estadoDeCuenta("u", [cargo("2026-08"), cargo("2026-09"), cargo("2026-10")], [], "2026-12-11", 0.03);
+  assert.equal(peldanoCobranza(moroso, 0, false).peldano, 1);
+  assert.equal(peldanoCobranza(moroso, 1, true).peldano, 2);
+  assert.equal(peldanoCobranza(moroso, 1, false).peldano, 3);
+  assert.equal(peldanoCobranza(moroso, 2, false).peldano, 4);
+  const leve = estadoDeCuenta("u", [cargo("2026-11")], [], "2026-12-11", 0.03);
+  assert.equal(peldanoCobranza(leve, 3, false).peldano, 2);
+});

@@ -5,6 +5,7 @@ import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components
 import { EstadoCuentaDoc, Imprimir } from "@/components/documentos";
 import { useTienda, pesos, fechaBonita } from "@/lib/store";
 import { CONDOMINIO } from "@/lib/datos";
+import { peldanoCobranza } from "@/lib/motor";
 
 export default function Pagina() {
   return <Suspense><Abogado /></Suspense>;
@@ -70,6 +71,16 @@ function Abogado() {
                 </div>
               </div>
               {convenio && <p className="mt-3 rounded-2xl bg-menta p-3 text-sm font-semibold">🤝 Este condómino firmó un convenio el {fechaBonita(convenio.fecha)} en {convenio.parcialidades.length} parcialidades. Mientras cumpla, la administración se obligó a no promover el cobro judicial.</p>}
+
+              {(() => { const e = peldanoCobranza(c, avisos.length, !!convenio); const P = ["Aviso amable", "Convenio", "Justicia alternativa", "Vía ejecutiva"]; return (
+                <div className="mt-4 rounded-2xl bg-arena p-3">
+                  <div className="flex flex-wrap items-center gap-2"><b className="text-mar">Escalera de cobranza</b><Fundamento clave="64" corto="Justicia alternativa" /></div>
+                  <div className="mt-2 grid grid-cols-4 gap-1">{P.map((n, i) => (
+                    <div key={n} className={`rounded-xl px-2 py-2 text-center text-xs font-bold ${i + 1 < e.peldano ? "bg-menta text-mar" : i + 1 === e.peldano ? "bg-mar text-white" : "bg-white text-black/40"}`}>{i + 1 < e.peldano ? "✓ " : ""}{n}</div>
+                  ))}</div>
+                  <p className="mt-2 text-sm"><b>Siguiente paso:</b> {e.siguiente}. <span className="text-black/50">No se sube de peldaño sin dejar constancia del anterior.</span></p>
+                </div>
+              ); })()}
 
               <div className="mt-4 flex flex-wrap items-center gap-2"><h2 className="text-lg font-extrabold text-mar">Requisitos de ley</h2><Fundamento clave="43-3" /></div>
               <ul className="mt-2 space-y-1.5">

@@ -31,6 +31,11 @@ type Tienda = {
   invitar: (unidadId: string, nombre: string) => void;
   registrarEntrada: (codigo: string) => boolean;
   servicioHecho: (equipoId: string) => void;
+  reservar: (r: { unidadId: string; amenidad: string; fecha: string; turno: string }) => void;
+  cancelarReserva: (id: string) => void;
+  recibirPaquete: (unidadId: string, descripcion: string) => void;
+  entregarPaquete: (id: string) => void;
+  aplicarConciliacion: (lineas: { unidadId: string; fecha: string; monto: number; referencia: string }[]) => void;
   reiniciar: () => void;
 };
 
@@ -93,6 +98,11 @@ export function Proveedor({ children }: { children: ReactNode }) {
       return hay;
     },
     servicioHecho: (equipoId) => setDatos((d) => ({ ...d, servicios: { ...d.servicios, [equipoId]: hoy } })),
+    reservar: (r) => setDatos((d) => ({ ...d, reservas: [...d.reservas, { ...r, id: id("RS") }] })),
+    cancelarReserva: (rid) => setDatos((d) => ({ ...d, reservas: d.reservas.filter((x) => x.id !== rid) })),
+    recibirPaquete: (unidadId, descripcion) => setDatos((d) => ({ ...d, paquetes: [{ id: id("PQ"), unidadId, descripcion, fecha: hoy, entregado: false }, ...d.paquetes] })),
+    entregarPaquete: (pid) => setDatos((d) => ({ ...d, paquetes: d.paquetes.map((x) => (x.id === pid ? { ...x, entregado: true } : x)) })),
+    aplicarConciliacion: (lineas) => setDatos((d) => ({ ...d, pagos: [...d.pagos, ...lineas.map((l) => ({ id: id("P"), unidadId: l.unidadId, fecha: l.fecha, monto: l.monto, medio: `Transferencia conciliada ${l.referencia}` }))] })),
     reiniciar: () => setDatos(datosIniciales()),
   }), [datos, listo, hoy]);
 

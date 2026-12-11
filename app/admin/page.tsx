@@ -5,7 +5,7 @@ import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components
 import { useTienda, pesos, fechaBonita } from "@/lib/store";
 import { CONDOMINIO, CATEGORIAS, mesBonito, type Unidad } from "@/lib/datos";
 import { redactar } from "@/lib/textos";
-import { revisarGasto } from "@/lib/motor";
+import { revisarGasto, conciliar } from "@/lib/motor";
 import { LibroSellado } from "@/components/libro";
 
 export default function Admin() {
@@ -38,6 +38,9 @@ export default function Admin() {
   const candados = revisarGasto({ monto: +g.monto || 0, formaPago: g.formaPago, cotizaciones: g.cotizaciones, sinConflicto: g.sinConflicto }, CONDOMINIO.umbralCotizaciones);
   const gastoOk = !!g.concepto && +g.monto > 0 && candados.every((c) => c.ok);
   const [a, setA] = useState({ titulo: "", texto: "", emoji: "📣" });
+  const [banco, setBanco] = useState("2026-12-11, 2700, CC-302\n2026-12-11, 3600, CC-204\n2026-12-10, 1500, DEPOSITO SIN REFERENCIA");
+  const lineasBanco = conciliar(banco, datos.unidades.map((u) => u.id), datos.pagos);
+  const buenas = lineasBanco.filter((l) => l.unidadId && !l.problema);
   const campo = "w-full rounded-xl border-2 border-black/10 px-3 py-2.5 outline-none focus:border-mar";
 
   return (
@@ -130,6 +133,27 @@ export default function Admin() {
             <p className="mt-3 text-xs text-black/50">Últimos avisos: {datos.avisos.slice(0, 2).map((x) => `${x.emoji} ${x.titulo}`).join(" · ")}</p>
           </Tarjeta>
         </div>
+
+        <Tarjeta>
+          <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-extrabold text-mar">🏦 Conciliar transferencias del banco</h2><Fundamento clave="43-2" corto="Se aplican en el orden de ley" /></div>
+          <p className="text-sm text-black/55">La app nunca toca el dinero: cada vecino transfiere directo a la cuenta del condominio con su referencia (CC-101, CC-204…). Pega aquí los movimientos del banco y la app reconoce de quién es cada pago.</p>
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">
+            <textarea value={banco} onChange={(e) => setBanco(e.target.value)} rows={5} spellCheck={false} className="w-full rounded-2xl border-2 border-black/10 bg-arena p-3 font-mono text-sm outline-none focus:border-mar" placeholder="fecha, monto, referencia" />
+            <ul className="space-y-1 text-sm">
+              {lineasBanco.map((l, i) => (
+                <li key={i} className={`flex flex-wrap items-center gap-2 rounded-xl px-3 py-2 ${l.problema ? "bg-sol/30" : "bg-menta/60"}`}>
+                  <span>{l.problema ? "⚠️" : "✅"}</span><b>{l.monto > 0 ? pesos(l.monto) : "—"}</b>
+                  <span className="flex-1">{l.problema ?? `Depa ${l.unidadId} · ${datos.unidades.find((u) => u.id === l.unidadId)?.titular}`}</span>
+                  <code className="text-xs text-black/50">{l.referencia}</code>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <Boton disabled={!buenas.length} onClick={() => { t.aplicarConciliacion(buenas.map((l) => ({ unidadId: l.unidadId!, fecha: l.fecha, monto: l.monto, referencia: l.referencia }))); }}>Registrar {buenas.length} {buenas.length === 1 ? "pago reconocido" : "pagos reconocidos"}</Boton>
+            <span className="text-xs text-black/50">Lo que no se reconoce queda marcado para revisarlo a mano; nada se duplica.</span>
+          </div>
+        </Tarjeta>
 
         <LibroSellado />
 

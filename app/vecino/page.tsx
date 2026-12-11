@@ -3,7 +3,8 @@ import { useMemo, useState } from "react";
 import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Confeti, Dona, Pie } from "@/components/ui";
 import { Recibo, Constancia, ConvenioDoc, Imprimir } from "@/components/documentos";
 import { useTienda, pesos, fechaBonita } from "@/lib/store";
-import { CONDOMINIO, CATEGORIAS, OPCIONES_VOTO, mesBonito, type Convenio } from "@/lib/datos";
+import { CONDOMINIO, CATEGORIAS, OPCIONES_VOTO, DOCUMENTOS, AMENIDADES, mesBonito, type Convenio } from "@/lib/datos";
+import Link from "next/link";
 import { repartirCuota, rachaPuntual, planDePagos } from "@/lib/motor";
 import { redactar } from "@/lib/textos";
 
@@ -235,6 +236,22 @@ export default function Vecino() {
             ))}</ul>
           </Tarjeta>
         </div>
+
+        {/* 4c. Mi edificio */}
+        {(datos.paquetes.some((p) => p.unidadId === uid && !p.entregado) || datos.reservas.some((r) => r.unidadId === uid)) && (
+          <Tarjeta className="!bg-menta">
+            {datos.paquetes.filter((p) => p.unidadId === uid && !p.entregado).map((p) => <p key={p.id} className="font-bold">📦 Tienes un paquete en caseta: {p.descripcion}</p>)}
+            {datos.reservas.filter((r) => r.unidadId === uid).map((r) => <p key={r.id} className="font-bold">{AMENIDADES.find((a) => a.nombre === r.amenidad)?.emoji} Apartaste: {r.amenidad} · {fechaBonita(r.fecha)} · {r.turno}</p>)}
+          </Tarjeta>
+        )}
+        <Tarjeta>
+          <div className="flex flex-wrap items-center gap-2"><h2 className="text-2xl font-extrabold tracking-tight text-mar">Los papeles de mi edificio</h2><Fundamento clave="36-III" corto="Puedo consultarlos siempre" /></div>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">{DOCUMENTOS.map((d) => (
+            <li key={d.nombre} className="flex items-start gap-3 rounded-2xl bg-arena p-3"><span className="text-2xl">{d.emoji}</span><span><b className="block leading-snug">{d.nombre}</b><span className="text-xs text-black/55">{d.nota}</span></span></li>
+          ))}</ul>
+          <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold"><Link href="/operacion" className="rounded-full bg-mar px-4 py-2 text-white">📅 Apartar palapa, asador o salón</Link><Link href="/cumplimiento" className="rounded-full bg-black/5 px-4 py-2">🧭 ¿Mi condominio está en regla?</Link></div>
+          <p className="mt-2 text-xs text-black/45">En la demostración los documentos son una lista de ejemplo, sin archivos.</p>
+        </Tarjeta>
 
         {/* 5. Tu voz */}
         <Tarjeta>

@@ -1,5 +1,5 @@
 // Datos INVENTADOS de demostración. Ninguna persona, condominio ni proveedor es real.
-import type { Cargo, Pago, Gasto, Parcialidad, Prioridad } from "./motor";
+import type { Cargo, Pago, Gasto, Parcialidad, Prioridad, Reserva } from "./motor";
 
 export type Unidad = { id: string; nombre: string; titular: string; indiviso: number; cuota: number };
 export type Aviso = { id: string; fecha: string; emoji: string; titulo: string; texto: string; tipo: "logro" | "aviso" | "gracias" };
@@ -10,11 +10,13 @@ export type Convenio = {
 export type Recordatorio = { id: string; unidadId: string; fecha: string; texto: string; conIA: boolean };
 export type Ticket = { id: string; unidadId: string; creado: string; titulo: string; prioridad: Prioridad; estado: "abierto" | "en proceso" | "resuelto"; resuelto?: string };
 export type Visita = { id: string; unidadId: string; nombre: string; fecha: string; codigo: string; entro: boolean };
+export type Paquete = { id: string; unidadId: string; descripcion: string; fecha: string; entregado: boolean };
 export type Datos = {
   version: number;
   unidades: Unidad[]; cargos: Cargo[]; pagos: Pago[]; gastos: Gasto[]; avisos: Aviso[];
   convenios: Convenio[]; recordatorios: Recordatorio[];
   tickets: Ticket[]; visitas: Visita[]; servicios: Record<string, string>;
+  reservas: Reserva[]; paquetes: Paquete[];
   votos: Record<string, string>;
   firmas: Record<string, { administrador: boolean; presidente: boolean; acta: boolean }>;
 };
@@ -133,7 +135,9 @@ export function datosIniciales(): Datos {
   ];
 
   return {
-    version: 7, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
+    version: 8,
+    reservas: [{ id: "RS-1", unidadId: "201", amenidad: "Palapa", fecha: "2026-12-13", turno: "Tarde" }, { id: "RS-2", unidadId: "102", amenidad: "Asador", fecha: "2026-12-12", turno: "Tarde" }],
+    paquetes: [{ id: "PQ-1", unidadId: "103", descripcion: "Caja mediana de paquetería", fecha: "2026-12-11", entregado: false }, { id: "PQ-2", unidadId: "301", descripcion: "Sobre", fecha: "2026-12-10", entregado: true }], unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
     tickets: [
       { id: "T-104", unidadId: "203", creado: "2026-12-11T08:10", titulo: "Fuga de agua en el pasillo del segundo piso", prioridad: "urgente", estado: "en proceso" },
       { id: "T-103", unidadId: "101", creado: "2026-12-10T19:30", titulo: "Lámpara fundida en el estacionamiento", prioridad: "normal", estado: "abierto" },
@@ -159,4 +163,18 @@ export const EQUIPOS = [
   { id: "incendios", emoji: "🧯", nombre: "Sistema contra incendios", cada: 90, frecuencia: "Trimestral" },
   { id: "cisternas", emoji: "💧", nombre: "Lavado de cisternas", cada: 180, frecuencia: "Semestral" },
   { id: "gas", emoji: "🔥", nombre: "Revisión de instalación de gas", cada: 365, frecuencia: "Anual" },
+];
+
+export const AMENIDADES = [
+  { nombre: "Palapa", emoji: "🛖" }, { nombre: "Asador", emoji: "🔥" }, { nombre: "Salón de usos múltiples", emoji: "🎉" }, { nombre: "Cancha de pádel", emoji: "🎾" },
+];
+export const TURNOS = ["Mañana", "Tarde", "Noche"];
+export const DOCUMENTOS = [
+  { emoji: "📜", nombre: "Escritura constitutiva del régimen", nota: "Inscrita en el Registro Público de la Propiedad" },
+  { emoji: "📘", nombre: "Reglamento del condominio", nota: "Se entrega a cada condómino adquirente (art. 41)" },
+  { emoji: "📝", nombre: "Acta de la última asamblea ordinaria", nota: "18 de julio de 2026 · presupuesto y cuotas" },
+  { emoji: "📝", nombre: "Acta de asamblea extraordinaria", nota: "Cuota extraordinaria de impermeabilización" },
+  { emoji: "🧑‍💼", nombre: "Nombramiento del administrador", nota: "Inscrito en el Registro Público (art. 36, fracción XVIII)" },
+  { emoji: "🛡️", nombre: "Póliza de seguro del edificio", nota: "Vigente" },
+  { emoji: "📑", nombre: "Contratos con proveedores", nota: "Vigilancia, limpieza, elevadores y alberca" },
 ];
