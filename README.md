@@ -28,8 +28,8 @@ Reglas que el motor aplica (archivo `lib/motor.ts`, con pruebas en `lib/motor.te
 
 1. **Interés simple, no capitalizable** (art. 43, primer párrafo): se calcula por día sobre el saldo de cada cuota, nunca sobre intereses.
 2. **Orden de aplicación de pagos** (art. 43, segundo párrafo): primero intereses, luego cuotas ordinarias, extraordinarias y fondo de reserva, de la más antigua a la más nueva.
-4. **Asambleas** (arts. 28, 29, 30 y 32): quórum por convocatoria, indiviso con voto suspendido por adeudo, voto por indiviso o por unidad, mayoría simple de los presentes y revisión de la convocatoria.
 3. **Procedencia de la vía ejecutiva** (art. 43, tercer párrafo): solo con tres cuotas ordinarias o una extraordinaria pendientes, y con el estado de cuenta suscrito por el Administrador y el Presidente del Comité de Vigilancia, los recibos pendientes y la copia certificada del acta o del Reglamento.
+4. **Asambleas** (arts. 28, 29, 30 y 32): quórum por convocatoria, indiviso con voto suspendido por adeudo, voto por indiviso o por unidad, mayoría simple de los presentes y revisión de la convocatoria.
 
 Los textos literales están en `lib/ley.ts` y se ven en la página `/ley` de la app.
 
