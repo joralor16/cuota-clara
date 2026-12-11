@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONDOMINIO } from "@/lib/datos";
+import { Logo, Escena } from "@/components/arte";
 
 const PUERTAS = [
   { href: "/vecino", emoji: "🏡", titulo: "Soy vecino", texto: "Veo en qué se gastó cada peso, pago en un toque y gano medallas.", tono: "bg-coral text-white" },
@@ -12,20 +13,27 @@ export default function Inicio() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-6xl flex-col px-4 py-8 sm:py-14">
       <div className="flex items-center gap-2 font-extrabold text-mar">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-mar text-xl text-white">◔</span>
+        <Logo lado={42} />
         <span className="text-xl tracking-tight">Cuota Clara</span>
         <span className="ml-auto rounded-full bg-menta px-3 py-1 text-xs font-bold">{CONDOMINIO.ciudad}</span>
       </div>
 
-      <div className="entra mt-10 max-w-3xl sm:mt-16">
-        <p className="inline-block rounded-full bg-white px-3 py-1 text-sm font-bold text-coral shadow-sm">Condominios que se pagan con gusto</p>
-        <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-mar sm:text-6xl">
-          Cuando ves a dónde va tu cuota, <span className="text-coral">pagarla da gusto.</span>
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-black/65">
-          Nadie paga contento lo que no entiende. Cuota Clara enseña cada peso con su comprobante, avisa con cariño,
-          ayuda al que se atrasó a ponerse al día, blinda las asambleas y deja al abogado el expediente de cobro listo, todo con la ley de Quintana Roo a la vista.
-        </p>
+      <div className="mt-8 grid items-center gap-8 sm:mt-12 lg:grid-cols-[1.15fr_1fr]">
+        <div className="entra">
+          <p className="inline-block rounded-full bg-white px-3 py-1 text-sm font-bold text-coral shadow-sm">Condominios que se pagan con gusto</p>
+          <h1 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight text-mar sm:text-6xl">
+            Cuando ves a dónde va tu cuota, <span className="text-coral">pagarla da gusto.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg text-black/65">
+            Nadie paga contento lo que no entiende. Cuota Clara enseña cada peso con su comprobante, avisa con cariño,
+            ayuda al que se atrasó a ponerse al día, blinda las asambleas y deja al abogado el expediente de cobro listo, todo con la ley de Quintana Roo a la vista.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link href="/vecino" className="rounded-2xl bg-coral px-6 py-3.5 text-lg font-bold text-white shadow-[0_10px_24px_-10px_#ff6b4a] transition hover:-translate-y-0.5">Probarla como vecino →</Link>
+            <Link href="/ley" className="rounded-2xl bg-white px-6 py-3.5 text-lg font-bold text-mar shadow-sm transition hover:-translate-y-0.5">⚖️ Ver la ley</Link>
+          </div>
+        </div>
+        <Escena className="entra w-full drop-shadow-[0_30px_40px_rgba(11,59,60,.25)]" />
       </div>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

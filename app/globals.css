@@ -29,3 +29,19 @@ button:disabled { cursor: not-allowed; }
   .imprimible { position: absolute !important; inset: 0 auto auto 0; width: 100%; max-height: none !important; overflow: visible !important; padding: 24px !important; box-shadow: none !important; }
   .no-imprimir { display: none !important; }
 }
+
+/* Ilustración de portada */
+@keyframes subirMoneda { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(-230px); opacity: 0; } }
+@keyframes mecer { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes flotar { 0%,100% { transform: translateX(0); } 50% { transform: translateX(22px); } }
+@keyframes brillar { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+@keyframes respirar { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.moneda { animation: subirMoneda 4.5s ease-in infinite; }
+.palmera { transform-box: fill-box; transform-origin: 50% 100%; }
+.palmera > * { animation: mecer 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 100%; }
+.nube { animation: flotar 14s ease-in-out infinite; }
+.nube.lenta { animation-duration: 22s; }
+.ola { animation: flotar 7s ease-in-out infinite; }
+.ventana { animation: brillar 4s ease-in-out infinite; }
+.sol { transform-box: fill-box; transform-origin: center; animation: respirar 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .moneda, .palmera > *, .nube, .ola, .ventana, .sol, .entra, .late { animation: none !important; } .moneda { opacity: 1; } }

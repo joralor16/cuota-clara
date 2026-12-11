@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { cita, FUENTE_LEY, FUENTE_DECRETO, NOMBRE_LEY } from "@/lib/ley";
 import { CONDOMINIO } from "@/lib/datos";
 import { useTienda } from "@/lib/store";
+import { Logo } from "./arte";
 
 export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
   const { reiniciar } = useTienda();
@@ -12,7 +13,7 @@ export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
       <div className="bg-mar px-4 py-1 text-center text-[11px] font-semibold text-white/90 sm:text-xs">🧪 Demostración con datos inventados · en un condominio real cada vecino entra con su cuenta y ve solo lo suyo · <Link href="/privacidad" className="underline">Privacidad</Link></div>
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-extrabold tracking-tight text-mar">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-mar text-lg text-white">◔</span>
+          <Logo lado={36} />
           <span className="hidden text-lg sm:inline">Cuota Clara</span>
         </Link>
         <span className="hidden rounded-full bg-menta px-3 py-1 text-xs font-bold text-mar xl:inline">

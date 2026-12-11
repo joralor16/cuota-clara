@@ -65,6 +65,7 @@ La demostración no usa datos de personas reales y deja cambiar de vecino con un
 - Libro de gastos sellado con SHA-256 encadenado (Web Crypto del navegador)
 - Datos de demostración guardados en el navegador (cada visitante tiene su propia copia; el botón ↺ la reinicia)
 - Documentos imprimibles (recibo, constancia, convenio y estado de cuenta) con la impresión del navegador: «Guardar como PDF»
+- Logotipo e ilustración de portada dibujados en SVG el día del evento (sin imágenes generadas ni de terceros), con animación en CSS
 - Desplegada en **Vercel**
 
 ## Cómo se usó la inteligencia artificial
