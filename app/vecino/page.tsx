@@ -127,6 +127,15 @@ export default function Vecino() {
           )}
         </Tarjeta>
 
+        {/* Botones grandes: todo a un toque, sin leer menús */}
+        <nav className="no-imprimir grid grid-cols-5 gap-2">
+          {[["#cuota", "🔎", "Mi dinero"], ["#ayuda", "🔧", "Reportar"], ["#ayuda", "🎟️", "Visitas"], ["#papeles", "📂", "Papeles"], ["#voz", "🗳️", "Opinar"]].map(([h, e, n]) => (
+            <a key={n} href={h} className="flex flex-col items-center gap-1 rounded-2xl bg-white p-2.5 text-center shadow-sm transition active:scale-95 hover:bg-menta sm:p-3">
+              <span className="text-3xl sm:text-4xl">{e}</span><span className="text-[11px] font-extrabold text-mar sm:text-sm">{n}</span>
+            </a>
+          ))}
+        </nav>
+
         {/* 2. Racha */}
         <Tarjeta>
           <div className="flex items-center gap-4">
@@ -152,7 +161,7 @@ export default function Vecino() {
         </Tarjeta>
 
         {/* 3. A dónde fue mi cuota */}
-        <Tarjeta id="cuota">
+        <Tarjeta id="cuota" className="scroll-mt-24">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-2xl font-extrabold tracking-tight text-mar">¿A dónde fue mi cuota?</h2>
             <Fundamento clave="36-X" corto="Es tu derecho" />
@@ -212,7 +221,7 @@ export default function Vecino() {
         </Tarjeta>
 
         {/* 4b. Reportar e invitar */}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div id="ayuda" className="grid scroll-mt-24 gap-4 sm:grid-cols-2">
           <Tarjeta>
             <h2 className="text-xl font-extrabold text-mar">🔧 ¿Algo no funciona?</h2>
             <p className="text-sm text-black/55">Repórtalo en un toque. Tiene reloj: lo normal se atiende en 72 horas.</p>
@@ -244,7 +253,7 @@ export default function Vecino() {
             {datos.reservas.filter((r) => r.unidadId === uid).map((r) => <p key={r.id} className="font-bold">{AMENIDADES.find((a) => a.nombre === r.amenidad)?.emoji} Apartaste: {r.amenidad} · {fechaBonita(r.fecha)} · {r.turno}</p>)}
           </Tarjeta>
         )}
-        <Tarjeta>
+        <Tarjeta id="papeles" className="scroll-mt-24">
           <div className="flex flex-wrap items-center gap-2"><h2 className="text-2xl font-extrabold tracking-tight text-mar">Los papeles de mi edificio</h2><Fundamento clave="36-III" corto="Puedo consultarlos siempre" /></div>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">{DOCUMENTOS.map((d) => (
             <li key={d.nombre} className="flex items-start gap-3 rounded-2xl bg-arena p-3"><span className="text-2xl">{d.emoji}</span><span><b className="block leading-snug">{d.nombre}</b><span className="text-xs text-black/55">{d.nota}</span></span></li>
@@ -254,7 +263,7 @@ export default function Vecino() {
         </Tarjeta>
 
         {/* 5. Tu voz */}
-        <Tarjeta>
+        <Tarjeta id="voz" className="scroll-mt-24">
           <h2 className="text-2xl font-extrabold tracking-tight text-mar">Tu cuota decide: ¿qué mejoramos primero?</h2>
           <p className="mt-1 text-sm text-black/55">Consulta entre vecinos para llevar la propuesta a la asamblea (no la sustituye).</p>
           <div className="mt-3 space-y-2">
