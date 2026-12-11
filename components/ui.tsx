@@ -9,21 +9,18 @@ export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
   const { reiniciar } = useTienda();
   return (
     <header className="no-imprimir sticky top-0 z-30 border-b border-black/5 bg-arena/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-extrabold tracking-tight text-mar">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-mar text-lg text-white">◔</span>
           <span className="hidden text-lg sm:inline">Cuota Clara</span>
         </Link>
-        <span className="hidden rounded-full bg-menta px-3 py-1 text-xs font-bold text-mar lg:inline">
+        <span className="hidden rounded-full bg-menta px-3 py-1 text-xs font-bold text-mar xl:inline">
           {emoji} {rol} · {CONDOMINIO.nombre}
         </span>
-        <nav className="ml-auto flex items-center gap-0 overflow-x-auto whitespace-nowrap text-[12.5px] font-semibold sm:gap-1 sm:text-sm">
-          <Link href="/vecino" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3">Vecino</Link>
-          <Link href="/admin" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3"><span className="lg:hidden">Admin</span><span className="hidden lg:inline">Administración</span></Link>
-          <Link href="/asamblea" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3">Asamblea</Link>
-          <Link href="/cumplimiento" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3"><span className="lg:hidden">A-Z</span><span className="hidden lg:inline">En regla A-Z</span></Link>
-          <Link href="/abogado" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3">Abogado</Link>
-          <Link href="/ley" className="hidden rounded-full px-3 py-1.5 hover:bg-white md:inline">La ley</Link>
+        <nav className="ml-auto flex items-center gap-0 overflow-x-auto whitespace-nowrap text-[12.5px] font-semibold sm:text-sm">
+          {[["/vecino", "Vecino"], ["/admin", "Admin"], ["/operacion", "Operación"], ["/asamblea", "Asamblea"], ["/informes", "Informes"], ["/cumplimiento", "A-Z"], ["/abogado", "Abogado"], ["/ley", "Ley"]].map(([h, n]) => (
+            <Link key={h} href={h} className="rounded-full px-2 py-1.5 hover:bg-white sm:px-2.5">{n}</Link>
+          ))}
           <button onClick={() => { if (confirm("¿Volver a los datos de ejemplo del inicio?")) reiniciar(); }}
             title="Reiniciar la demostración" className="rounded-full px-2 py-1.5 text-black/40 hover:bg-white hover:text-black">↺</button>
         </nav>

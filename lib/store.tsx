@@ -1,12 +1,16 @@
 "use client";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { datosIniciales, CONDOMINIO, type Datos, type Aviso, type Convenio, type Recordatorio } from "./datos";
+import { datosIniciales, CONDOMINIO, type Datos, type Aviso, type Convenio, type Recordatorio, type Ticket } from "./datos";
 import { estadoDeCuenta, type Gasto, type EstadoCuenta } from "./motor";
 
 const CLAVE = "cuota-clara-demo";
 export const hoyISO = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+export const ahoraISO = () => {
+  const d = new Date();
+  return `${hoyISO()}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 const id = (p: string) => `${p}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
@@ -22,6 +26,11 @@ type Tienda = {
   guardarRecordatorio: (r: Omit<Recordatorio, "id" | "fecha">) => void;
   votar: (unidadId: string, opcion: string) => void;
   marcarFirma: (unidadId: string, campo: "administrador" | "presidente" | "acta", valor: boolean) => void;
+  reportar: (t: Pick<Ticket, "unidadId" | "titulo" | "prioridad">) => void;
+  moverTicket: (id: string, estado: Ticket["estado"]) => void;
+  invitar: (unidadId: string, nombre: string) => void;
+  registrarEntrada: (codigo: string) => boolean;
+  servicioHecho: (equipoId: string) => void;
   reiniciar: () => void;
 };
 
@@ -75,6 +84,15 @@ export function Proveedor({ children }: { children: ReactNode }) {
     marcarFirma: (unidadId, campo, valor) => setDatos((d) => ({
       ...d, firmas: { ...d.firmas, [unidadId]: { ...(d.firmas[unidadId] ?? { administrador: false, presidente: false, acta: false }), [campo]: valor } },
     })),
+    reportar: (tk) => setDatos((d) => ({ ...d, tickets: [{ ...tk, id: `T-${105 + d.tickets.length - 5}`, creado: ahoraISO(), estado: "abierto" }, ...d.tickets] })),
+    moverTicket: (tid, estado) => setDatos((d) => ({ ...d, tickets: d.tickets.map((x) => (x.id === tid ? { ...x, estado, resuelto: estado === "resuelto" ? ahoraISO() : undefined } : x)) })),
+    invitar: (unidadId, nombre) => setDatos((d) => ({ ...d, visitas: [{ id: id("V"), unidadId, nombre, fecha: hoy, codigo: String(Math.floor(100000 + Math.random() * 900000)), entro: false }, ...d.visitas] })),
+    registrarEntrada: (codigo) => {
+      const hay = datos.visitas.some((v) => v.codigo === codigo && !v.entro);
+      if (hay) setDatos((d) => ({ ...d, visitas: d.visitas.map((v) => (v.codigo === codigo ? { ...v, entro: true } : v)) }));
+      return hay;
+    },
+    servicioHecho: (equipoId) => setDatos((d) => ({ ...d, servicios: { ...d.servicios, [equipoId]: hoy } })),
     reiniciar: () => setDatos(datosIniciales()),
   }), [datos, listo, hoy]);
 

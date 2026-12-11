@@ -5,6 +5,8 @@ import { Encabezado, Tarjeta, Boton, Modal, Fundamento, Pie } from "@/components
 import { useTienda, pesos, fechaBonita } from "@/lib/store";
 import { CONDOMINIO, CATEGORIAS, mesBonito, type Unidad } from "@/lib/datos";
 import { redactar } from "@/lib/textos";
+import { revisarGasto } from "@/lib/motor";
+import { LibroSellado } from "@/components/libro";
 
 export default function Admin() {
   const t = useTienda();
@@ -31,7 +33,10 @@ export default function Admin() {
     setCargando(true); setMsj(await redactar(p)); setCargando(false);
   };
 
-  const [g, setG] = useState({ concepto: "", monto: "", categoria: "Mejoras", proveedor: "" });
+  const G0 = { concepto: "", monto: "", categoria: "Mejoras", proveedor: "", formaPago: "Transferencia", cotizaciones: 0, sinConflicto: false };
+  const [g, setG] = useState(G0);
+  const candados = revisarGasto({ monto: +g.monto || 0, formaPago: g.formaPago, cotizaciones: g.cotizaciones, sinConflicto: g.sinConflicto }, CONDOMINIO.umbralCotizaciones);
+  const gastoOk = !!g.concepto && +g.monto > 0 && candados.every((c) => c.ok);
   const [a, setA] = useState({ titulo: "", texto: "", emoji: "📣" });
   const campo = "w-full rounded-xl border-2 border-black/10 px-3 py-2.5 outline-none focus:border-mar";
 
@@ -90,16 +95,26 @@ export default function Admin() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Tarjeta>
             <h2 className="text-lg font-extrabold text-mar">🧾 Registrar un gasto (todos lo verán)</h2>
-            <form className="mt-3 space-y-2" onSubmit={(e) => { e.preventDefault(); if (!g.concepto || !+g.monto) return;
-              t.agregarGasto({ fecha: hoy, categoria: g.categoria, concepto: g.concepto, monto: +g.monto, proveedor: g.proveedor || "Proveedor (demostración)" });
-              setG({ concepto: "", monto: "", categoria: "Mejoras", proveedor: "" }); }}>
+            <form className="mt-3 space-y-2" onSubmit={(e) => { e.preventDefault(); if (!gastoOk) return;
+              t.agregarGasto({ fecha: hoy, categoria: g.categoria, concepto: g.concepto, monto: +g.monto, proveedor: g.proveedor || "Proveedor (demostración)", formaPago: g.formaPago, cotizaciones: g.cotizaciones, sinConflicto: g.sinConflicto });
+              setG(G0); }}>
               <input className={campo} placeholder="¿Qué se pagó? Ej. Pintura de la fachada" value={g.concepto} onChange={(e) => setG({ ...g, concepto: e.target.value })} />
               <div className="grid grid-cols-2 gap-2">
                 <input className={campo} inputMode="decimal" placeholder="Monto en pesos" value={g.monto} onChange={(e) => setG({ ...g, monto: e.target.value.replace(/[^\d.]/g, "") })} />
                 <select className={campo} value={g.categoria} onChange={(e) => setG({ ...g, categoria: e.target.value })}>{Object.keys(CATEGORIAS).map((c) => <option key={c}>{c}</option>)}</select>
+                <input className={campo} placeholder="¿A quién se le pagó?" value={g.proveedor} onChange={(e) => setG({ ...g, proveedor: e.target.value })} />
+                <select className={campo} value={g.formaPago} onChange={(e) => setG({ ...g, formaPago: e.target.value })}><option>Transferencia</option><option>Cheque con dos firmas</option><option>Efectivo</option></select>
               </div>
-              <input className={campo} placeholder="¿A quién se le pagó?" value={g.proveedor} onChange={(e) => setG({ ...g, proveedor: e.target.value })} />
-              <Boton type="submit" disabled={!g.concepto || !+g.monto}>Guardar y avisar a los vecinos</Boton>
+              {+g.monto >= CONDOMINIO.umbralCotizaciones && (
+                <div className="rounded-2xl bg-sol/25 p-3 text-sm">
+                  <b>Gasto mayor de {pesos(CONDOMINIO.umbralCotizaciones)}: pide candados.</b>
+                  <label className="mt-2 flex items-center gap-2">Cotizaciones comparadas:
+                    {[0, 1, 2, 3].map((n) => <button type="button" key={n} onClick={() => setG({ ...g, cotizaciones: n })} className={`h-8 w-8 rounded-full font-bold ${g.cotizaciones === n ? "bg-mar text-white" : "bg-white"}`}>{n}</button>)}</label>
+                  <label className="mt-2 flex cursor-pointer items-start gap-2"><input type="checkbox" checked={g.sinConflicto} onChange={(e) => setG({ ...g, sinConflicto: e.target.checked })} className="mt-0.5 h-5 w-5 accent-[#0b3b3c]" />Declaro que el proveedor no tiene relación con la administración ni con el Comité.</label>
+                </div>
+              )}
+              {(+g.monto > 0) && <ul className="space-y-0.5 text-xs font-semibold">{candados.map((c) => <li key={c.regla} className={c.ok ? "text-mar" : "text-red-600"}>{c.ok ? "🔓" : "🔒"} {c.regla}</li>)}</ul>}
+              <div className="flex flex-wrap items-center gap-2"><Boton type="submit" disabled={!gastoOk}>Guardar y avisar a los vecinos</Boton><Fundamento clave="36-XV" corto="Dos firmas" /></div>
             </form>
           </Tarjeta>
           <Tarjeta>
@@ -115,6 +130,8 @@ export default function Admin() {
             <p className="mt-3 text-xs text-black/50">Últimos avisos: {datos.avisos.slice(0, 2).map((x) => `${x.emoji} ${x.titulo}`).join(" · ")}</p>
           </Tarjeta>
         </div>
+
+        <LibroSellado />
 
         {datos.recordatorios.length > 0 && (
           <Tarjeta>

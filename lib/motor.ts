@@ -221,6 +221,10 @@ export type Gasto = {
   monto: number;
   proveedor: string;
   folio: string;
+  /** Candados contra la discrecionalidad. */
+  cotizaciones?: number;
+  sinConflicto?: boolean;
+  formaPago?: string;
 };
 
 /** «¿A dónde fue mi cuota?»: reparte la cuota de un vecino en proporción a lo que gastó el condominio ese mes. */
@@ -313,4 +317,51 @@ export function revisarConvocatoria(c: {
     { ok: c.urgente || dias >= plazo, regla: c.urgente ? "Caso de suma urgencia: anticipación que las circunstancias exijan" : `Hay al menos ${plazo} días naturales entre hoy y la reunión (${dias >= 0 ? `hay ${dias}` : "falta la fecha"})`, fundamento: "30-II" },
     { ok: !tocaEstatutos || c.tipo === "extraordinaria", regla: "Si se modifica la escritura o el reglamento, la reunión es extraordinaria", fundamento: "28-2" },
   ];
+}
+
+// ───────────── Operación, informes y candados ─────────────
+
+export type Prioridad = "emergencia" | "urgente" | "normal";
+/** Horas máximas para resolver un reporte según su prioridad (compromiso de servicio). */
+export const HORAS_SLA: Record<Prioridad, number> = { emergencia: 2, urgente: 24, normal: 72 };
+
+export function estadoSLA(creado: string, prioridad: Prioridad, ahora: string, resuelto?: string) {
+  const horas = (a: string, b: string) => (new Date(b).getTime() - new Date(a).getTime()) / 3600000;
+  const limite = HORAS_SLA[prioridad];
+  const usadas = horas(creado, resuelto ?? ahora);
+  return { limite, usadas: Math.max(0, Math.round(usadas * 10) / 10), aTiempo: usadas <= limite, restantes: Math.round((limite - usadas) * 10) / 10 };
+}
+
+/** Cartera por antigüedad: cuánto se debe vigente y con 1-30, 31-60, 61-90 y más de 90 días de vencido. */
+export function carteraPorAntiguedad(cuentas: EstadoCuenta[]) {
+  const c = { vigente: 0, d30: 0, d60: 0, d90: 0, mas90: 0 };
+  for (const e of cuentas) for (const l of e.lineas) {
+    if (l.saldo <= 0) continue;
+    const dias = diasEntre(l.cargo.vence, e.alDia);
+    if (dias <= 0) c.vigente += l.saldo; else if (dias <= 30) c.d30 += l.saldo; else if (dias <= 60) c.d60 += l.saldo; else if (dias <= 90) c.d90 += l.saldo; else c.mas90 += l.saldo;
+  }
+  return { vigente: centavos(c.vigente), d30: centavos(c.d30), d60: centavos(c.d60), d90: centavos(c.d90), mas90: centavos(c.mas90) };
+}
+
+export type Luz = "verde" | "amarillo" | "rojo";
+/** Semáforo de una métrica. Si mayorEsMejor: verde >= verde, rojo < rojo. Si no: verde <= verde, rojo > rojo. */
+export function semaforo(valor: number, verde: number, rojo: number, mayorEsMejor = true): Luz {
+  if (mayorEsMejor) return valor >= verde ? "verde" : valor < rojo ? "rojo" : "amarillo";
+  return valor <= verde ? "verde" : valor > rojo ? "rojo" : "amarillo";
+}
+
+/** Candados de un gasto: nada en efectivo; arriba del umbral, tres cotizaciones y declaración de no conflicto de interés. */
+export function revisarGasto(g: { monto: number; formaPago: string; cotizaciones: number; sinConflicto: boolean }, umbral: number) {
+  const grande = g.monto >= umbral;
+  return [
+    { ok: g.formaPago !== "Efectivo", regla: "Se paga por transferencia o cheque, nunca en efectivo" },
+    { ok: !grande || g.cotizaciones >= 3, regla: grande ? `Gasto mayor: tres cotizaciones comparadas (llevas ${g.cotizaciones})` : "Gasto menor: no requiere tres cotizaciones" },
+    { ok: !grande || g.sinConflicto, regla: grande ? "Declaración: el proveedor no tiene relación con la administración ni el comité" : "Gasto menor: sin declaración adicional" },
+  ];
+}
+
+/** Días que faltan (negativo = atrasado) para el siguiente servicio de un equipo. */
+export function proximoServicio(ultimo: string, cadaDias: number, hoy: string) {
+  const faltan = cadaDias - diasEntre(ultimo, hoy);
+  return { faltan, alDia: faltan >= 0 };
 }

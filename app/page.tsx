@@ -60,6 +60,13 @@ export default function Inicio() {
         <span className="flex-1"><span className="block text-xl font-extrabold">El condominio en regla, de la A a la Z</span><span className="block text-sm opacity-80">De la constancia de SEDETUS y el notario hasta la venta de un departamento: cada obligación de la ley, revisada.</span></span>
         <span className="font-bold">Ver mapa →</span>
       </Link>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {[["/operacion", "🛠️", "El edificio, funcionando", "Reportes con reloj, mantenimiento con calendario y pases de visita."], ["/informes", "📑", "Informes que se escriben solos", "Tablero con semáforo e informes al Comité y a los vecinos, sin maquillaje."]].map(([h, e, t1, t2]) => (
+          <Link key={h} href={h} className="entra flex items-center gap-3 rounded-3xl bg-white p-5 shadow-sm transition hover:-translate-y-0.5">
+            <span className="text-4xl">{e}</span><span className="flex-1"><span className="block text-lg font-extrabold text-mar">{t1}</span><span className="block text-sm text-black/60">{t2}</span></span><span className="font-bold text-mar">→</span>
+          </Link>
+        ))}
+      </div>
       <p className="mt-auto pt-10 text-center text-xs text-black/45">
         Demostración con datos inventados · <Link href="/ley" className="underline">Ver toda la ley que la respalda</Link> · Legal AI Hackathon by Lawgic, 11-dic-2026
       </p>

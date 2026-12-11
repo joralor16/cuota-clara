@@ -116,3 +116,46 @@ test("convocatoria: 15 días naturales y reforma del reglamento solo en extraord
   const reforma = revisarConvocatoria({ ...base, fecha: "2026-12-26", ordenDelDia: ["Reformar el reglamento sobre mascotas"] });
   assert.equal(reforma.every((r) => r.ok), false);
 });
+
+import { estadoSLA, carteraPorAntiguedad, semaforo, revisarGasto, proximoServicio } from "./motor.ts";
+import { sellar, verificar } from "./sello.ts";
+
+test("tiempos de atención: emergencia 2 h, urgente 24 h, normal 72 h", () => {
+  assert.equal(estadoSLA("2026-12-08T10:00", "emergencia", "2026-12-08T13:00", "2026-12-08T11:20").aTiempo, true);
+  assert.equal(estadoSLA("2026-12-08T10:00", "emergencia", "2026-12-08T13:00").aTiempo, false);
+  assert.equal(estadoSLA("2026-12-01T12:00", "normal", "2026-12-09T00:00", "2026-12-05T18:00").aTiempo, false);
+});
+
+test("cartera por antigüedad separa vigente, 30, 60, 90 y más de 90 días", () => {
+  const e = estadoDeCuenta("u", [cargo("2026-08"), cargo("2026-10"), cargo("2026-11"), { ...cargo("2026-12"), vence: "2026-12-15" }], [], "2026-12-11", 0);
+  const c = carteraPorAntiguedad([e]);
+  assert.deepEqual(c, { vigente: 3000, d30: 0, d60: 3000, d90: 3000, mas90: 3000 });
+});
+
+test("semáforo de métricas", () => {
+  assert.equal(semaforo(93, 92, 85), "verde");
+  assert.equal(semaforo(88, 92, 85), "amarillo");
+  assert.equal(semaforo(70, 92, 85), "rojo");
+  assert.equal(semaforo(6, 2, 5, false), "rojo");
+});
+
+test("candados del gasto: sin efectivo y tres cotizaciones arriba del umbral", () => {
+  const ok = (g: Parameters<typeof revisarGasto>[0]) => revisarGasto(g, 8000).every((r) => r.ok);
+  assert.equal(ok({ monto: 500, formaPago: "Transferencia", cotizaciones: 0, sinConflicto: false }), true);
+  assert.equal(ok({ monto: 500, formaPago: "Efectivo", cotizaciones: 0, sinConflicto: false }), false);
+  assert.equal(ok({ monto: 20000, formaPago: "Transferencia", cotizaciones: 2, sinConflicto: true }), false);
+  assert.equal(ok({ monto: 20000, formaPago: "Transferencia", cotizaciones: 3, sinConflicto: true }), true);
+});
+
+test("mantenimiento preventivo: detecta el servicio atrasado", () => {
+  assert.equal(proximoServicio("2026-11-20", 30, "2026-12-11").alDia, true);
+  assert.equal(proximoServicio("2026-10-30", 30, "2026-12-11").alDia, false);
+});
+
+test("libro sellado: cambiar un monto rompe la cadena desde ese renglón", async () => {
+  const g = (folio: string, monto: number) => ({ id: folio, fecha: "2026-12-01", categoria: "c", concepto: "x", monto, proveedor: "p", folio });
+  const libro = [g("1", 100), g("2", 200), g("3", 300)];
+  const huellas = await sellar(libro);
+  assert.equal(await verificar(libro, huellas), -1);
+  assert.equal(await verificar([libro[0], { ...libro[1], monto: 250 }, libro[2]], huellas), 1);
+});

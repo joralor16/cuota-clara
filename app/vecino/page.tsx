@@ -31,6 +31,8 @@ export default function Vecino() {
   const [verConvenio, setVerConvenio] = useState<Convenio | null>(null);
   const [facil, setFacil] = useState<{ texto: string; conIA: boolean } | null>(null);
   const [pensando, setPensando] = useState(false);
+  const [reporte, setReporte] = useState("");
+  const [visita, setVisita] = useState("");
 
   const meses = useMemo(() => [...new Set(datos.gastos.map((g) => g.fecha.slice(0, 7)))].sort().slice(-3).reverse(), [datos.gastos]);
   const [mes, setMes] = useState(hoy.slice(0, 7));
@@ -206,6 +208,32 @@ export default function Vecino() {
             ))}
           </ul>
         </Tarjeta>
+
+        {/* 4b. Reportar e invitar */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Tarjeta>
+            <h2 className="text-xl font-extrabold text-mar">🔧 ¿Algo no funciona?</h2>
+            <p className="text-sm text-black/55">Repórtalo en un toque. Tiene reloj: lo normal se atiende en 72 horas.</p>
+            <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (reporte.trim().length < 4) return; t.reportar({ unidadId: uid, titulo: reporte.trim(), prioridad: "normal" }); setReporte(""); }}>
+              <input value={reporte} onChange={(e) => setReporte(e.target.value)} placeholder="Ej. Foco fundido en el pasillo" className="min-w-0 flex-1 rounded-xl border-2 border-black/10 px-3 py-2.5 outline-none focus:border-mar" />
+              <Boton type="submit" disabled={reporte.trim().length < 4}>Enviar</Boton>
+            </form>
+            <ul className="mt-2 space-y-1 text-sm">{datos.tickets.filter((k) => k.unidadId === uid).slice(0, 3).map((k) => (
+              <li key={k.id} className="flex justify-between gap-2 rounded-xl bg-arena px-3 py-2"><span className="truncate">{k.titulo}</span><b className="shrink-0">{k.estado === "resuelto" ? "✅ Resuelto" : k.estado === "en proceso" ? "🛠️ En proceso" : "📨 Recibido"}</b></li>
+            ))}</ul>
+          </Tarjeta>
+          <Tarjeta>
+            <h2 className="text-xl font-extrabold text-mar">🎟️ Invitar a una visita</h2>
+            <p className="text-sm text-black/55">Escribe su nombre y dale el código. La caseta lo valida al llegar.</p>
+            <form className="mt-2 flex gap-2" onSubmit={(e) => { e.preventDefault(); if (visita.trim().length < 3) return; t.invitar(uid, visita.trim()); setVisita(""); }}>
+              <input value={visita} onChange={(e) => setVisita(e.target.value)} placeholder="Nombre de tu visita" className="min-w-0 flex-1 rounded-xl border-2 border-black/10 px-3 py-2.5 outline-none focus:border-mar" />
+              <Boton type="submit" disabled={visita.trim().length < 3}>Crear pase</Boton>
+            </form>
+            <ul className="mt-2 space-y-1 text-sm">{datos.visitas.filter((v) => v.unidadId === uid).slice(0, 3).map((v) => (
+              <li key={v.id} className="flex items-center justify-between gap-2 rounded-xl bg-menta px-3 py-2"><span className="truncate">{v.entro ? "✅" : "🎟️"} {v.nombre}</span><b className="font-mono text-lg tracking-widest">{v.codigo}</b></li>
+            ))}</ul>
+          </Tarjeta>
+        </div>
 
         {/* 5. Tu voz */}
         <Tarjeta>

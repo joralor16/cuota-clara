@@ -1,5 +1,5 @@
 // Datos INVENTADOS de demostración. Ninguna persona, condominio ni proveedor es real.
-import type { Cargo, Pago, Gasto, Parcialidad } from "./motor";
+import type { Cargo, Pago, Gasto, Parcialidad, Prioridad } from "./motor";
 
 export type Unidad = { id: string; nombre: string; titular: string; indiviso: number; cuota: number };
 export type Aviso = { id: string; fecha: string; emoji: string; titulo: string; texto: string; tipo: "logro" | "aviso" | "gracias" };
@@ -8,10 +8,13 @@ export type Convenio = {
   parcialidades: Parcialidad[]; firmante: string;
 };
 export type Recordatorio = { id: string; unidadId: string; fecha: string; texto: string; conIA: boolean };
+export type Ticket = { id: string; unidadId: string; creado: string; titulo: string; prioridad: Prioridad; estado: "abierto" | "en proceso" | "resuelto"; resuelto?: string };
+export type Visita = { id: string; unidadId: string; nombre: string; fecha: string; codigo: string; entro: boolean };
 export type Datos = {
   version: number;
   unidades: Unidad[]; cargos: Cargo[]; pagos: Pago[]; gastos: Gasto[]; avisos: Aviso[];
   convenios: Convenio[]; recordatorios: Recordatorio[];
+  tickets: Ticket[]; visitas: Visita[]; servicios: Record<string, string>;
   votos: Record<string, string>;
   firmas: Record<string, { administrador: boolean; presidente: boolean; acta: boolean }>;
 };
@@ -25,6 +28,8 @@ export const CONDOMINIO = {
   diaVence: 15,
   saldoBanco: 412_350,
   fondoReserva: 268_900,
+  umbralCotizaciones: 8_000, // arriba de este monto un gasto necesita tres cotizaciones (regla interna de demostración)
+  presupuestoMes: 38_500,
 };
 
 export const CATEGORIAS: Record<string, { emoji: string; color: string }> = {
@@ -128,8 +133,30 @@ export function datosIniciales(): Datos {
   ];
 
   return {
-    version: 5, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
+    version: 6, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
+    tickets: [
+      { id: "T-104", unidadId: "203", creado: "2026-12-11T08:10", titulo: "Fuga de agua en el pasillo del segundo piso", prioridad: "urgente", estado: "en proceso" },
+      { id: "T-103", unidadId: "101", creado: "2026-12-10T19:30", titulo: "Lámpara fundida en el estacionamiento", prioridad: "normal", estado: "abierto" },
+      { id: "T-102", unidadId: "301", creado: "2026-12-08T10:00", titulo: "El elevador se quedó entre pisos", prioridad: "emergencia", estado: "resuelto", resuelto: "2026-12-08T11:20" },
+      { id: "T-101", unidadId: "102", creado: "2026-12-05T09:00", titulo: "La puerta del gimnasio no cierra", prioridad: "normal", estado: "resuelto", resuelto: "2026-12-06T16:00" },
+      { id: "T-100", unidadId: "303", creado: "2026-12-01T12:00", titulo: "Ruido de la bomba por la noche", prioridad: "normal", estado: "resuelto", resuelto: "2026-12-05T18:00" },
+    ],
+    visitas: [{ id: "V-1", unidadId: "101", nombre: "Visita de ejemplo", fecha: "2026-12-11", codigo: "482913", entro: false }],
+    servicios: { alberca: "2026-12-11", jardines: "2026-12-07", bombas: "2026-11-20", planta: "2026-11-18", elevadores: "2026-12-02", cctv: "2026-10-30", fumigacion: "2026-11-25", incendios: "2026-09-28", cisternas: "2026-07-15", gas: "2026-03-10" },
     votos: { "101": "solar", "102": "juegos", "201": "solar", "202": "gym", "203": "juegos", "301": "solar", "303": "juegos" },
     firmas: {},
   };
 }
+
+export const EQUIPOS = [
+  { id: "alberca", emoji: "🏊", nombre: "Agua de la alberca", cada: 1, frecuencia: "Diario" },
+  { id: "jardines", emoji: "🌿", nombre: "Áreas verdes y filtros", cada: 7, frecuencia: "Semanal" },
+  { id: "bombas", emoji: "⚙️", nombre: "Bombas de agua", cada: 30, frecuencia: "Mensual" },
+  { id: "planta", emoji: "🔌", nombre: "Planta eléctrica de emergencia", cada: 30, frecuencia: "Mensual" },
+  { id: "elevadores", emoji: "🛗", nombre: "Elevadores", cada: 30, frecuencia: "Mensual" },
+  { id: "cctv", emoji: "📹", nombre: "Cámaras de vigilancia", cada: 30, frecuencia: "Mensual" },
+  { id: "fumigacion", emoji: "🐜", nombre: "Fumigación", cada: 30, frecuencia: "Mensual" },
+  { id: "incendios", emoji: "🧯", nombre: "Sistema contra incendios", cada: 90, frecuencia: "Trimestral" },
+  { id: "cisternas", emoji: "💧", nombre: "Lavado de cisternas", cada: 180, frecuencia: "Semestral" },
+  { id: "gas", emoji: "🔥", nombre: "Revisión de instalación de gas", cada: 365, frecuencia: "Anual" },
+];
