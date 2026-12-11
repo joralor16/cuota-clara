@@ -7,7 +7,11 @@ export const FUENTE_DECRETO =
   "https://documentos.congresoqroo.gob.mx/decretos/DE-240-20260527T151000.pdf";
 export const NOMBRE_LEY = "Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo";
 
-export type Cita = { clave: string; articulo: string; paraQue: string; texto: string };
+export const NOMBRE_LEY_INMOBILIARIA = "Ley de Prestación de Servicios Inmobiliarios del Estado de Quintana Roo";
+export const FUENTE_LEY_INMOBILIARIA =
+  "https://documentos.congresoqroo.gob.mx/leyes/L308-XVIII-20251216-L1820251216186-Ley-Servicios-Inmobiliarios.pdf";
+
+export type Cita = { clave: string; articulo: string; paraQue: string; texto: string; ley?: string; fuente?: string };
 
 export const CITAS: Cita[] = [
   {
@@ -233,6 +237,30 @@ export const CITAS: Cita[] = [
     paraQue: "Los datos personales de los vecinos no se comparten.",
     texto:
       "El Administrador del condominio, tendrá la facultad de solicitar información conforme lo establece el ordenamiento mas no podrá compartir ninguna información relativa a los condóminos que pueda ser considerada sensible o personal a excepción que exista consentimiento por escrito o bien en los casos que así lo prevea la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
+  },
+  {
+    clave: "LSI-5",
+    ley: NOMBRE_LEY_INMOBILIARIA, fuente: FUENTE_LEY_INMOBILIARIA,
+    articulo: "Artículo 5, tercer párrafo, y artículo 6, fracción V",
+    paraQue: "Quien cobra por administrar un condominio necesita matrícula de SEDETUS.",
+    texto:
+      "Para que una persona física o moral pueda prestar servicios inmobiliarios en el Estado de Quintana Roo requiere contar con matrícula y constancia inmobiliaria vigente, expedida por la Secretaría, en los términos de esta ley y sus disposiciones reglamentarias. […] Artículo 6.- Las personas prestadoras de servicios inmobiliarios se clasifican en: […] V. Persona administradora de propiedades: Persona física o moral que cuenta con licencia otorgada por la Secretaría para desempeñar la administración de propiedades en condominio o de conjuntos urbanos, de acuerdo con la Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo, de la Ley de Asentamientos Humanos, Ordenamiento Territorial y Desarrollo Urbano del Estado y demás disposiciones reglamentarias y otros ordenamientos aplicables a la materia.",
+  },
+  {
+    clave: "LSI-14",
+    ley: NOMBRE_LEY_INMOBILIARIA, fuente: FUENTE_LEY_INMOBILIARIA,
+    articulo: "Artículo 14, fracción VI",
+    paraQue: "La capacitación que SEDETUS pide al administrador condominal.",
+    texto:
+      "VI. Cumplir con el plan de capacitación publicado en el sistema informático emitido y elaborado por la Secretaría en colaboración del Consejo Inmobiliario del Estado de Quintana Roo con procesos de capacitación como: a) Certificación emitida por el Consejo Nacional de Normalización del estándar de competencia enfocado al sector de la administración condominal, publicada en el Diario Oficial de la Federación Vigente, o, b) Constancia de diplomado, cursos y/o talleres en materia de administración condominal, o, c) Comprobación de 90 horas de capacitación para matricula inicial por medio, de diplomas, constancias o certificados de las instituciones académicas reconocidas por la secretaria en conjunto del Consejo Inmobiliario por medio de foros, congresos, diplomados, certificaciones, talleres o cursos diversos, o, d) Comprobación de 30 horas de capacitación para renovación de matrícula, por medio de diplomas, constancias o certificados de las instituciones académicas reconocidas por la secretaria en conjunto del Consejo Inmobiliario por medio de foros, congresos, diplomados, certificaciones, talleres o cursos diversos.",
+  },
+  {
+    clave: "LSI-11",
+    ley: NOMBRE_LEY_INMOBILIARIA, fuente: FUENTE_LEY_INMOBILIARIA,
+    articulo: "Artículo 11, primer párrafo",
+    paraQue: "La matrícula se vence: dura dos o cuatro años.",
+    texto:
+      "La vigencia de la matrícula y constancia otorgada por la Secretaría será de dos o cuatro años, a partir del día de su expedición y deberá ser renovada y actualizada, tratándose de las renovaciones, se otorgará un plazo improrrogable de hasta treinta días naturales siguientes a su expiración para realizar el trámite, previo cumplimiento de los requisitos señalados en la presente Ley y sus disposiciones reglamentarias.",
   },
   {
     clave: "D240",

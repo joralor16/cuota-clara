@@ -79,12 +79,12 @@ export function Fundamento({ clave, corto }: { clave: string; corto?: string }) 
         ⚖️ {corto ?? c.articulo}
       </button>
       <Modal abierto={abierto} cerrar={() => setAbierto(false)}>
-        <p className="text-xs font-bold uppercase tracking-wider text-mar/60">{clave === "D240" ? "Congreso de Quintana Roo" : NOMBRE_LEY}</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-mar/60">{clave === "D240" ? "Congreso de Quintana Roo" : c.ley ?? NOMBRE_LEY}</p>
         <h3 className="mt-1 text-xl font-extrabold text-mar">{c.articulo}</h3>
         <p className="mt-1 text-sm font-semibold text-coral">{c.paraQue}</p>
         <blockquote className="mt-4 rounded-2xl bg-arena p-4 text-[15px] leading-relaxed">«{c.texto}»</blockquote>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <a href={clave === "D240" ? FUENTE_DECRETO : FUENTE_LEY} target="_blank" rel="noreferrer" className="text-sm font-bold text-mar underline">Ver la fuente oficial ↗</a>
+          <a href={clave === "D240" ? FUENTE_DECRETO : c.fuente ?? FUENTE_LEY} target="_blank" rel="noreferrer" className="text-sm font-bold text-mar underline">Ver la fuente oficial ↗</a>
           <Boton tono="claro" onClick={() => setAbierto(false)} className="ml-auto">Entendido</Boton>
         </div>
       </Modal>

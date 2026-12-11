@@ -14,9 +14,11 @@ export default function Ley() {
         </p>
         {CITAS.map((c) => (
           <Tarjeta key={c.clave}>
+            {c.ley && <p className="text-xs font-bold uppercase tracking-wider text-mar/60">{c.ley}</p>}
             <h2 className="text-lg font-extrabold text-mar">{c.articulo}</h2>
             <p className="text-sm font-semibold text-coral">{c.paraQue}</p>
             <blockquote className="mt-3 rounded-2xl bg-arena p-4 text-[15px] leading-relaxed">«{c.texto}»</blockquote>
+            {c.fuente && <a className="mt-3 inline-block text-sm font-bold text-mar underline" href={c.fuente} target="_blank" rel="noreferrer">Abrir esta ley oficial ↗</a>}
             {c.clave === "D240" && <a className="mt-3 inline-block text-sm font-bold text-mar underline" href={FUENTE_DECRETO} target="_blank" rel="noreferrer">Abrir el decreto oficial ↗</a>}
           </Tarjeta>
         ))}

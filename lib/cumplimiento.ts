@@ -28,6 +28,9 @@ export const ETAPAS: Etapa[] = [
   ]},
   { letra: "C", emoji: "🧑‍💼", nombre: "Administrador en regla", obligaciones: [
     { id: "c1", titulo: "Acredita experiencia o capacitación en administración condominal", detalle: "Solo la Asamblea puede dispensarlo, con 75 % del indiviso.", cita: "33" },
+    { id: "c0", titulo: "Matrícula y constancia de SEDETUS como administrador de propiedades", detalle: "Obligatoria para quien cobra por administrar condominios en Quintana Roo.", cita: "LSI-5" },
+    { id: "c0b", titulo: "Capacitación: certificación de competencia, diplomado o 90 horas (30 para renovar)", detalle: "Con instituciones reconocidas por SEDETUS y el Consejo Inmobiliario del Estado.", cita: "LSI-14" },
+    { id: "c0c", titulo: "Matrícula vigente (dura dos o cuatro años)", detalle: "Se renueva dentro de los treinta días naturales siguientes a su vencimiento.", cita: "LSI-11" },
     { id: "c2", titulo: "Nombramiento inscrito en el Registro Público dentro de 30 días", detalle: "Con identificación, currículum, constancia de antecedentes no penales y acta protocolizada.", cita: "36-XVIII" },
     { id: "c3", titulo: "Expide comprobante fiscal por sus honorarios", detalle: "Debe constar en el contrato de administración.", cita: "35" },
     { id: "c4", titulo: "Cuentas bancarias con firma mancomunada", detalle: "Administrador y Presidente del Comité de Vigilancia.", cita: "36-XV" },

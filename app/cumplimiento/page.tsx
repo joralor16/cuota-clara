@@ -7,7 +7,7 @@ import { diasEntre } from "@/lib/motor";
 
 const CLAVE = "cuota-clara-cumplimiento";
 const COMITE = ["101", "102", "201", "203", "303"]; // integrantes de demostración
-const INICIAL: Record<string, boolean> = { a1: true, a2: true, a3: true, b1: true, b2: true, c1: true, c3: true, d1: true, e2: true, h1: true };
+const INICIAL: Record<string, boolean> = { a1: true, a2: true, a3: true, b1: true, b2: true, c0c: false, c1: true, c3: true, d1: true, e2: true, h1: true };
 
 export default function Cumplimiento() {
   const t = useTienda();

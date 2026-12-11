@@ -10,6 +10,8 @@ En los condominios de Cancún, Quintana Roo, la gente no paga contenta porque **
 
 El participante conoce por experiencia directa qué falla en la administración de condominios en Quintana Roo: dinero manejado a discreción, proveedores sin comparar, asambleas impugnables, cobranza con hojas de cálculo sin firmas e informes que nadie entiende. Con ese conocimiento, y verificando cada regla en la ley oficial, la app se escribió completa el día del evento.
 
+El sustento con cifras y fuentes (y lo que SEDETUS exige a un administrador condominal) está en [SUSTENTO.md](SUSTENTO.md).
+
 ## La solución
 
 Una sola app con ocho piezas, tan sencilla que la usa un niño de 10 años:
@@ -32,6 +34,7 @@ Cada dato legal de la pantalla tiene un botón ⚖️ que abre **el artículo li
 ## La ley que la respalda
 
 - **Ley de Propiedad en Condominio de Inmuebles del Estado de Quintana Roo** (última reforma POE 12-11-2021), texto descargado el día del evento del sitio del Congreso del Estado: <https://documentos.congresoqroo.gob.mx/leyes/L69-XVI-20211112-L1620211112156-.pdf>
+- **Ley de Prestación de Servicios Inmobiliarios del Estado de Quintana Roo** (última reforma POE 16-12-2025), para la matrícula de SEDETUS del administrador: <https://documentos.congresoqroo.gob.mx/leyes/L308-XVIII-20251216-L1820251216186-Ley-Servicios-Inmobiliarios.pdf>
 - **Decreto 240** del Congreso de Quintana Roo (Declaratoria de inicio de vigencia del Código Nacional de Procedimientos Civiles y Familiares): <https://documentos.congresoqroo.gob.mx/decretos/DE-240-20260527T151000.pdf>
 
 Reglas que el motor aplica (archivo `lib/motor.ts`, con pruebas en `lib/motor.test.ts`):
