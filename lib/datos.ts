@@ -114,13 +114,13 @@ export function datosIniciales(): Datos {
     base.forEach(([categoria, concepto, monto, proveedor], i) => {
       const variacion = ((mi * 7 + i * 13) % 9) * 35;
       gastos.push({
-        id: `G-${m}-${i}`, fecha: `${m}-${String(6 + i * 3).padStart(2, "0")}`, categoria, concepto,
+        id: `G-${m}-${i}`, fecha: `${m}-${String(2 + i).padStart(2, "0")}`, categoria, concepto,
         monto: monto + variacion, proveedor, folio: `CA-${m.replace("-", "")}-${String(i + 1).padStart(2, "0")}`,
       });
     });
   });
   gastos.push({
-    id: "G-imper", fecha: "2026-11-12", categoria: "Mejoras", concepto: "Impermeabilización de azotea (primer pago)",
+    id: "G-imper", fecha: "2026-11-09", categoria: "Mejoras", concepto: "Impermeabilización de azotea (primer pago)",
     monto: 14200, proveedor: "Techos del Sureste (ficticio)", folio: "CA-202611-EX1",
   });
 
@@ -133,7 +133,7 @@ export function datosIniciales(): Datos {
   ];
 
   return {
-    version: 6, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
+    version: 7, unidades: UNIDADES, cargos, pagos, gastos, avisos, convenios: [], recordatorios: [],
     tickets: [
       { id: "T-104", unidadId: "203", creado: "2026-12-11T08:10", titulo: "Fuga de agua en el pasillo del segundo piso", prioridad: "urgente", estado: "en proceso" },
       { id: "T-103", unidadId: "101", creado: "2026-12-10T19:30", titulo: "Lámpara fundida en el estacionamiento", prioridad: "normal", estado: "abierto" },

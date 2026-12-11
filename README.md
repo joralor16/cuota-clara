@@ -6,9 +6,13 @@ Proyecto hecho desde cero el **11 de diciembre de 2026** para el **Legal AI Hack
 
 En los condominios de Cancún, Quintana Roo, la gente no paga contenta porque **no ve a dónde va su dinero**. La morosidad sube, el edificio se deteriora, los departamentos pierden valor y el abogado del condominio termina armando a mano, durante horas, el estado de cuenta para cobrar en juzgado, con el riesgo de que le falte un requisito y pierda la vía.
 
+## De dónde sale
+
+El participante conoce por experiencia directa qué falla en la administración de condominios en Quintana Roo: dinero manejado a discreción, proveedores sin comparar, asambleas impugnables, cobranza con hojas de cálculo sin firmas e informes que nadie entiende. Con ese conocimiento, y verificando cada regla en la ley oficial, la app se escribió completa el día del evento.
+
 ## La solución
 
-Una sola app con cinco puertas, tan sencilla que la usa un niño de 10 años:
+Una sola app con ocho piezas, tan sencilla que la usa un niño de 10 años:
 
 | Puerta | Qué hace | Fundamento |
 |---|---|---|
@@ -16,7 +20,12 @@ Una sola app con cinco puertas, tan sencilla que la usa un niño de 10 años:
 | 📊 **Administración** | Semáforo de salud del condominio, estado del mes, registro de gastos que todos ven al instante, muro de avisos y **aviso amable** de pago por WhatsApp con bitácora. | Art. 36 fr. VII y X |
 | 🗳️ **Asamblea blindada** | Resuelve el problema legal más común de las asambleas: que las impugnen. La app **revisa la convocatoria** contra la ley (contenido, 15 días naturales, tipo de reunión), genera la convocatoria con sus tres horarios, lleva el **quórum en vivo** (75 %, 51 % o los que asistan), **quita sola del quórum y del voto a quien debe cuotas**, cuenta la **votación por indiviso** (o un voto por unidad en elecciones), arma el **acta** con las firmas en el orden legal e informa los acuerdos a cada vecino. | Arts. 28, 29, 30, 31 fr. I y 32 |
 | 🧭 **En regla de la A a la Z** | Mapa de **todas las obligaciones legales del condominio**, desde que nace (notario, **Constancia de Compatibilidad Territorial de SEDETUS** con sus diez documentos, Registro Público) hasta la venta de un departamento: reglamento, administrador inscrito, Comité de Vigilancia, asamblea semestral, cambio de administración, sanciones, justicia alternativa y datos personales. La app revisa sola lo que puede (por ejemplo, que el Comité esté al corriente) y da un **índice de cumplimiento**. | Arts. 4, 28 fr. III, 33, 35, 36, 37, 40, 41, 64, 65, 68 y 69 |
+| 🛠️ **Operación** | Reportes de los vecinos con **reloj de atención** (emergencia 2 h, urgente 24 h, normal 72 h), **calendario de mantenimiento preventivo** por equipo y **pases de visita** con código que valida la caseta. | Art. 36 fr. II y IV; art. 69 |
+| 🔏 **Candados contra la discrecionalidad** | Ningún gasto en efectivo; arriba de un umbral, **tres cotizaciones** y declaración de no conflicto de interés; y un **libro de gastos sellado** con huellas SHA-256 encadenadas: si alguien altera un peso, la app lo detecta y lo enseña. | Art. 36 fr. VIII, X y XV |
+| 📑 **Informes** | Tablero con semáforo e **informes que se escriben solos**: el mensual al Comité de Vigilancia (con cartera por antigüedad y detalle por unidad) y el de los vecinos (**sin nombres**, para no exhibir a nadie). | Art. 36 fr. X; art. 40 fr. V; art. 69 |
 | ⚖️ **Abogada o abogado** | Expediente de cobro por unidad: la app **revisa sola los requisitos del artículo 43** (tres cuotas ordinarias o una extraordinaria, firmas, recibos, acta certificada), calcula intereses simples, aplica los pagos en el orden de ley y deja el **estado de cuenta con sus recibos pendientes listo para firma e impresión**. Indica además con qué código se tramita hoy el cobro en Cancún. | Art. 43; arts. 42 fr. I y 49; Decreto 240 |
+
+Los candados de gasto (sin efectivo, tres cotizaciones, declaración de no conflicto) y los tiempos de atención son **buenas prácticas de administración** que la app hace obligatorias; no son texto de la ley y así se indica.
 
 Cada dato legal de la pantalla tiene un botón ⚖️ que abre **el artículo literal** y la liga a la fuente oficial.
 
@@ -40,7 +49,8 @@ Los textos literales están en `lib/ley.ts` y se ven en la página `/ley` de la 
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS 4** y tipografía **Plus Jakarta Sans**
-- Motor de cálculo propio, determinista y con pruebas (`npm test`, usa el probador integrado de Node)
+- Motor de reglas propio, determinista y con 18 pruebas automáticas (`npm test`, usa el probador integrado de Node)
+- Libro de gastos sellado con SHA-256 encadenado (Web Crypto del navegador)
 - Datos de demostración guardados en el navegador (cada visitante tiene su propia copia; el botón ↺ la reinicia)
 - Documentos imprimibles (recibo, constancia, convenio y estado de cuenta) con la impresión del navegador: «Guardar como PDF»
 - Desplegada en **Vercel**
