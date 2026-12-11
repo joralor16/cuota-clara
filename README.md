@@ -2,6 +2,8 @@
 
 Proyecto hecho desde cero el **11 de diciembre de 2026** para el **Legal AI Hackathon by Lawgic**. Participación individual.
 
+**App en vivo:** <https://cuota-clara-six.vercel.app>
+
 ## El problema
 
 En los condominios de Cancún, Quintana Roo, la gente no paga contenta porque **no ve a dónde va su dinero**. La morosidad sube, el edificio se deteriora, los departamentos pierden valor y el abogado del condominio termina armando a mano, durante horas, el estado de cuenta para cobrar en juzgado, con el riesgo de que le falte un requisito y pierda la vía.
