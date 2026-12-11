@@ -17,12 +17,13 @@ export function Encabezado({ rol, emoji }: { rol: string; emoji: string }) {
         <span className="hidden rounded-full bg-menta px-3 py-1 text-xs font-bold text-mar lg:inline">
           {emoji} {rol} · {CONDOMINIO.nombre}
         </span>
-        <nav className="ml-auto flex items-center gap-0.5 text-[13px] font-semibold sm:gap-1 sm:text-sm">
+        <nav className="ml-auto flex items-center gap-0 overflow-x-auto whitespace-nowrap text-[12.5px] font-semibold sm:gap-1 sm:text-sm">
           <Link href="/vecino" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3">Vecino</Link>
-          <Link href="/admin" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3"><span className="sm:hidden">Admin</span><span className="hidden sm:inline">Administración</span></Link>
+          <Link href="/admin" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3"><span className="lg:hidden">Admin</span><span className="hidden lg:inline">Administración</span></Link>
           <Link href="/asamblea" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3">Asamblea</Link>
+          <Link href="/cumplimiento" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3"><span className="lg:hidden">A-Z</span><span className="hidden lg:inline">En regla A-Z</span></Link>
           <Link href="/abogado" className="rounded-full px-2.5 py-1.5 hover:bg-white sm:px-3">Abogado</Link>
-          <Link href="/ley" className="hidden rounded-full px-3 py-1.5 hover:bg-white sm:inline">La ley</Link>
+          <Link href="/ley" className="hidden rounded-full px-3 py-1.5 hover:bg-white md:inline">La ley</Link>
           <button onClick={() => { if (confirm("¿Volver a los datos de ejemplo del inicio?")) reiniciar(); }}
             title="Reiniciar la demostración" className="rounded-full px-2 py-1.5 text-black/40 hover:bg-white hover:text-black">↺</button>
         </nav>

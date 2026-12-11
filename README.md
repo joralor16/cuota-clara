@@ -8,13 +8,14 @@ En los condominios de Cancún, Quintana Roo, la gente no paga contenta porque **
 
 ## La solución
 
-Una sola app con cuatro puertas, tan sencilla que la usa un niño de 10 años:
+Una sola app con cinco puertas, tan sencilla que la usa un niño de 10 años:
 
 | Puerta | Qué hace | Fundamento |
 |---|---|---|
 | 🏡 **Vecino** | Ve su cuota **peso por peso** con el comprobante de cada gasto, paga en un toque (con recibo y confeti), junta racha y medallas por pagar a tiempo, lee lo que se logró con las cuotas y opina qué mejorar. Si se atrasó, arma **su convenio de pago en un minuto**. Si está al corriente, baja su **constancia de no adeudo**. | Art. 36 fr. IX y X; arts. 32, 43 y 46 |
 | 📊 **Administración** | Semáforo de salud del condominio, estado del mes, registro de gastos que todos ven al instante, muro de avisos y **aviso amable** de pago por WhatsApp con bitácora. | Art. 36 fr. VII y X |
 | 🗳️ **Asamblea blindada** | Resuelve el problema legal más común de las asambleas: que las impugnen. La app **revisa la convocatoria** contra la ley (contenido, 15 días naturales, tipo de reunión), genera la convocatoria con sus tres horarios, lleva el **quórum en vivo** (75 %, 51 % o los que asistan), **quita sola del quórum y del voto a quien debe cuotas**, cuenta la **votación por indiviso** (o un voto por unidad en elecciones), arma el **acta** con las firmas en el orden legal e informa los acuerdos a cada vecino. | Arts. 28, 29, 30, 31 fr. I y 32 |
+| 🧭 **En regla de la A a la Z** | Mapa de **todas las obligaciones legales del condominio**, desde que nace (notario, **Constancia de Compatibilidad Territorial de SEDETUS** con sus diez documentos, Registro Público) hasta la venta de un departamento: reglamento, administrador inscrito, Comité de Vigilancia, asamblea semestral, cambio de administración, sanciones, justicia alternativa y datos personales. La app revisa sola lo que puede (por ejemplo, que el Comité esté al corriente) y da un **índice de cumplimiento**. | Arts. 4, 28 fr. III, 33, 35, 36, 37, 40, 41, 64, 65, 68 y 69 |
 | ⚖️ **Abogada o abogado** | Expediente de cobro por unidad: la app **revisa sola los requisitos del artículo 43** (tres cuotas ordinarias o una extraordinaria, firmas, recibos, acta certificada), calcula intereses simples, aplica los pagos en el orden de ley y deja el **estado de cuenta con sus recibos pendientes listo para firma e impresión**. Indica además con qué código se tramita hoy el cobro en Cancún. | Art. 43; arts. 42 fr. I y 49; Decreto 240 |
 
 Cada dato legal de la pantalla tiene un botón ⚖️ que abre **el artículo literal** y la liga a la fuente oficial.

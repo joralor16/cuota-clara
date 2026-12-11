@@ -55,6 +55,11 @@ export default function Inicio() {
           </div>
         ))}
       </div>
+      <Link href="/cumplimiento" className="entra mt-4 flex flex-wrap items-center gap-3 rounded-3xl bg-mar p-5 text-white shadow-lg transition hover:-translate-y-0.5">
+        <span className="text-4xl">🧭</span>
+        <span className="flex-1"><span className="block text-xl font-extrabold">El condominio en regla, de la A a la Z</span><span className="block text-sm opacity-80">De la constancia de SEDETUS y el notario hasta la venta de un departamento: cada obligación de la ley, revisada.</span></span>
+        <span className="font-bold">Ver mapa →</span>
+      </Link>
       <p className="mt-auto pt-10 text-center text-xs text-black/45">
         Demostración con datos inventados · <Link href="/ley" className="underline">Ver toda la ley que la respalda</Link> · Legal AI Hackathon by Lawgic, 11-dic-2026
       </p>

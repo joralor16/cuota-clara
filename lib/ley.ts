@@ -151,6 +151,90 @@ export const CITAS: Cita[] = [
       "Serán reuniones ordinarias de la asamblea aquellas que se convoquen para tratar los asuntos a que se refiere el artículo 31 de esta Ley, con excepción de la fracción I, que deberá tratarse en reunión extraordinaria de la asamblea […]. Artículo 31.- La asamblea de Condóminos tendrá las siguientes facultades: I.- Modificar la Escritura Constitutiva del Condominio y aprobar o reformar el Reglamento del mismo, debiéndose inscribir éstas en el Registro Público de la Propiedad en los casos y condiciones que prevean la una y el otro;",
   },
   {
+    clave: "4",
+    articulo: "Artículo 4 (inicio del primer párrafo y párrafos sobre la inscripción)",
+    paraQue: "El trámite ante SEDETUS para que el condominio nazca bien inscrito.",
+    texto:
+      "La constitución del régimen de propiedad en condominio es el acto jurídico formal mediante el cual el propietario o propietarios de un inmueble, formalizan ante Notario Público declarando su voluntad de establecer esa modalidad de propiedad para su mejor aprovechamiento […]. Para su inscripción en el Registro Público de la Propiedad y el Comercio previamente, los propietarios deberán obtener la Constancia de Compatibilidad Territorial que en su caso expida la Secretaría de Desarrollo Territorial Urbano Sustentable en términos de la Ley de Asentamientos Humanos, Ordenamiento Territorial y Desarrollo Urbano del Estado de Quintana Roo. Para ello, deberán presentar los siguientes documentos: I. Original de solicitud suscrita por el representante legal o propietario dirigida a la autoridad competente; II. Título de propiedad; III. Libertad de gravamen; IV. Constancia de uso de suelo expedida por la autoridad municipal competente; V. Licencia de Construcción expedida por la autoridad municipal competente; VI. Documento de autorización del régimen de propiedad en condominio expedido por la autoridad municipal competente; VII. Terminación de obra expedida por la autoridad municipal competente o en su caso, copia de la fianza que la garantice a nombre de la autoridad municipal competente; VIII. Copia del recibo del pago de impuesto predial correspondiente; IX. Certificación de medidas y colindancias del inmueble expedida por la autoridad municipal correspondiente; y, X. Cédula Catastral.",
+  },
+  {
+    clave: "41",
+    articulo: "Artículo 41, encabezado y fracciones I a VI",
+    paraQue: "Lo mínimo que debe traer el Reglamento.",
+    texto:
+      "El Reglamento del Condominio deberá agregarse en copia certificada al apéndice de la Escritura Constitutiva y entregarse a cada uno de los condóminos adquirentes, debiendo contener por lo menos lo siguiente: I.- Los derechos y obligaciones de los Condóminos referidos a los bienes y servicios de uso común, así como las limitaciones a que queda sujeto el ejercicio del derecho de usar tales bienes y servicios y los propios; II.- Las bases para determinar las contribuciones que por cuotas deben ser aportadas por los Condóminos y que servirán para conformar el fondo de mantenimiento y administración y el fondo de reserva; III.- Las medidas convenientes para la mejor administración, mantenimiento y operación del Condominio, así como las necesarias para integrar comités de protección civil y seguridad pública; IV.- Las disposiciones necesarias que propicien la integración, organización y desarrollo de la comunidad; V.- Forma de convocar a asamblea de Condóminos y persona que la presidirá; VI.- Forma de designación y obligaciones del Administrador y comités de administración y de vigilancia; […]",
+  },
+  {
+    clave: "33",
+    articulo: "Artículo 33",
+    paraQue: "El administrador debe saber administrar condominios.",
+    texto:
+      "El administrador o administradores del régimen de propiedad en condominio es la persona física o moral que designe la Asamblea en los términos de esta Ley, y del Reglamento del Condominio. Para desempeñar el cargo de Administrador deberá acreditar experiencia en administración condominal, o en su caso acreditar haber tomado cursos de capacitación en materia de administración de Condominios. Este requisito podrá ser dispensado por la asamblea mediante el voto de los Condóminos que represente el 75% del indiviso del Condominio.",
+  },
+  {
+    clave: "35",
+    articulo: "Artículo 35",
+    paraQue: "El administrador profesional da comprobante fiscal.",
+    texto:
+      "Cuando la asamblea decida contratar servicios profesionales para la administración del Condominio, designará a la o las personas encargadas de celebrar el contrato correspondiente conforme a la ley aplicable, en el que quedará establecido que el administrador que reciba contraprestaciones por sus servicios de administración, deberá expedir un comprobante que reúna los requisitos previstos por el Código Fiscal de la Federación.",
+  },
+  {
+    clave: "36-XVIII",
+    articulo: "Artículo 36, fracción XVIII",
+    paraQue: "Sin esta inscripción, al administrador le pueden negar la representación en juicio.",
+    texto:
+      "XVIII.- Inscribir en el Registro Público de la Propiedad y Comercio, su nombramiento como administrador del Condominio, en un lapso no mayor de 30 días a la celebración de la Asamblea en que fue designado, para lo cual deberá acompañar copia certificada de identificación oficial, curriculum vitae con el soporte documental que lo sustente, constancia de antecedentes no penales, así como el acta de Asamblea firmada por los condóminos, debidamente protocolizada ante la fe de notario público. Lo anterior para los efectos de representación ante los órganos jurisdiccionales, administrativos y fiscales, de manera individual o mancomunada con otros profesionistas que hayan designado en la Asamblea o el acta constitutiva.",
+  },
+  {
+    clave: "36-XV",
+    articulo: "Artículo 36, fracción XV, último párrafo",
+    paraQue: "El dinero del condominio se maneja con dos firmas.",
+    texto:
+      "Asimismo, podrá de manera mancomunada con el Presidente del Comité de Vigilancia, aperturar cuentas de cheques y librar cheques y, cuando así lo acuerde la Asamblea, designar firmas autorizadas para el manejo de dichas cuentas.",
+  },
+  {
+    clave: "37",
+    articulo: "Artículo 37",
+    paraQue: "El cambio de administración: siete días y acta de entrega.",
+    texto:
+      "Cuando la Asamblea de Condóminos designe una nueva administración, la administración saliente estará obligada a entregar a la administración entrante, en un término que no exceda de siete días naturales al día de la designación, todos los documentos relativos al Condominio, incluyendo los estados de cuenta, chequeras, libro de actas, de registro de Condóminos, valores tanto en efectivo como en documentos, contratos, bienes muebles, inmuebles y demás bienes que tuviera bajo su resguardo y responsabilidad, la cual sólo podrá posponerse por resolución judicial, so pena del pago de daños y perjuicios que pudiera ocasionar, sin perjuicio de las demás acciones civiles y penales que pudieran ejercitarse en su contra de conformidad con la legislación vigente. De la entrega a que hace referencia el presente artículo deberá levantarse acta circunstanciada, misma que deberá ser firmada por las personas que en ella intervengan. La asamblea en todo momento podrá determinar la práctica de auditoría documental, financiera y contable a la administración del Condominio en funciones y a la saliente.",
+  },
+  {
+    clave: "40",
+    articulo: "Artículo 40, primer y segundo párrafos",
+    paraQue: "Quién puede vigilar: cinco propietarios, al corriente y sin conflicto de interés.",
+    texto:
+      "El Comité de Vigilancia será conformado por cinco propietarios o por sus representantes legales debidamente acreditados mediante poder otorgado ante Notario Público, los cuales serán electos por la Asamblea y durarán en su encargo hasta un año con posibilidad de ser reelegidos, desempeñándose en forma honorífica. Para ser miembro del Comité de Vigilancia se deberá acreditar estar al corriente en el pago de sus cuotas de mantenimiento, fondo de reserva, intereses moratorios y cualquier otro concepto que se haya acordado contribuir, desde el inicio y durante la totalidad de su gestión. Los postulantes deberán ser personas que preferentemente residan en el Condominio o que permanezcan con mayor frecuencia en el inmueble y que no tengan un conflicto de intereses con el Condominio.",
+  },
+  {
+    clave: "28-III",
+    articulo: "Artículo 28, fracción III",
+    paraQue: "Asamblea ordinaria por lo menos cada seis meses.",
+    texto:
+      "III. Las reuniones ordinarias se celebrarán obligatoriamente por lo menos una vez cada seis meses y las extraordinarias cuantas veces sean convocadas con la anticipación que las circunstancias lo exijan, conforme a lo dispuesto por esta Ley, la Escritura Constitutiva y el Reglamento del Condominio.",
+  },
+  {
+    clave: "64",
+    articulo: "Artículos 64 y 65",
+    paraQue: "Antes del juicio existe la justicia alternativa, y su convenio vale como sentencia.",
+    texto:
+      "Artículo 64.- El Centro de Justicia Alternativa tendrá competencia para conocer en las controversias que se susciten entre los condóminos o entre éstos y su administrador, cuando el monto de los asuntos no rebasen 750 veces el salario mínimo vigente en el estado, de conformidad al procedimiento previsto en el artículo 2° de la Ley de Justicia Alternativa del Estado. Artículo 65.- El procedimiento alternativo se sustanciará de conformidad a lo previsto en el capítulo séptimo de la citada ley de justicia alternativa. Los acuerdos de partes que se celebren al amparo de este procedimiento, tendrán la categoría de cosa juzgada.",
+  },
+  {
+    clave: "68",
+    articulo: "Artículo 68",
+    paraQue: "Las multas las pone la Asamblea, oyendo antes al vecino.",
+    texto:
+      "Las sanciones señaladas en el artículo que antecede, serán impuestas y valoradas por la Asamblea General, la cual como órgano supremo, las harán valer mediante la vía ejecutiva civil y seguirá el procedimiento a que se refiere el artículo 43 de esta Ley. A dicha Asamblea también será convocado el condómino infractor, a fin de que exprese lo que a su derecho convenga. Dicha resolución deberá ser aprobada por mayoría simple y quedarán debidamente notificados desde el momento y será debidamente notificada dentro de los cinco días siguientes.",
+  },
+  {
+    clave: "69",
+    articulo: "Artículo 69",
+    paraQue: "Los datos personales de los vecinos no se comparten.",
+    texto:
+      "El Administrador del condominio, tendrá la facultad de solicitar información conforme lo establece el ordenamiento mas no podrá compartir ninguna información relativa a los condóminos que pueda ser considerada sensible o personal a excepción que exista consentimiento por escrito o bien en los casos que así lo prevea la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.",
+  },
+  {
     clave: "D240",
     articulo: "Decreto 240 del Congreso de Quintana Roo (Declaratoria del Código Nacional de Procedimientos Civiles y Familiares)",
     paraQue: "Dice con qué código se tramita hoy el cobro de cuotas en Cancún.",
